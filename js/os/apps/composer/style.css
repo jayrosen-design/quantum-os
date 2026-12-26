@@ -1,0 +1,135 @@
+.app-composer .cs-main { display: flex; flex-direction: column; min-height: 0; }
+.app-composer .cs-stage { flex: 1 0 236px; background: radial-gradient(120% 90% at 50% 62%, #2b2723 0, #1a1817 46%, #111113 100%); }
+.app-composer .cs-stage > canvas { touch-action: pan-y; }
+.app-composer .cs-labels { position: absolute; inset: 0; pointer-events: none; overflow: clip; }
+.app-composer .cs-qubit { position: absolute; left: 0; top: 0; display: flex; gap: 6px; white-space: nowrap; font-size: 13px; line-height: 1.2; color: #cfc9c0; text-shadow: 0 1px 6px #000c; font-variant-numeric: tabular-nums; }
+.app-composer .cs-qubit b { font-weight: 600; color: var(--ink); }
+.app-composer .cs-qubit.on b { color: #ffd9a3; }
+.app-composer .cs-top { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 2px 16px; padding: 12px 14px 12px 20px; pointer-events: none; }
+.app-composer .cs-top p { grid-column: 1 / -1; max-width: none; font-size: 14px; line-height: 1.4; color: #cfc9c0; text-shadow: 0 1px 8px #000a; }
+.app-composer .cs-pick { flex: none; width: 176px; pointer-events: auto; }
+.app-composer .cs-pick select { background: #26231fd9; border-color: transparent; font-size: 15px; }
+.app-composer .cs-key { display: flex; align-items: center; gap: 9px; font-size: 14px; color: #cfc9c0; text-shadow: 0 1px 8px #000a; }
+.app-composer .cs-key i { display: none; width: 22px; height: 3px; border-radius: 2px; background: #ffc879; }
+.app-composer .cs-key.lit i { display: block; }
+.app-composer .cs-key.lit { color: #ffdcab; }
+
+.app-composer .cs-editor { flex: 0 1 auto; display: grid; grid-template-columns: 146px minmax(0, 1fr); min-height: 0; border-top: 1px solid var(--line); background: var(--win); }
+.app-composer .cs-palette { display: grid; grid-template-columns: repeat(3, 40px); gap: 3px; align-content: start; padding: 10px 0 10px 12px; }
+.app-composer .cs-chip { display: grid; place-items: center; height: 40px; padding: 0; border: 0; border-radius: 9px; background: var(--raise); font-size: 14px; font-weight: 500; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.app-composer .cs-chip[data-g=swap], .app-composer .cs-chip[data-g=measure] { grid-column: span 2; grid-auto-flow: column; justify-content: center; gap: 4px; }
+.app-composer .cs-chip[data-g=measure] { font-size: 13px; }
+.app-composer .cs-chip:hover { background: #393d45; }
+.app-composer .cs-chip.joins { background: #3a3226; color: #ffdcab; font-size: 13px; }
+.app-composer .cs-chip.joins:hover { background: #4a4030; }
+.app-composer .cs-chip[aria-pressed=true], .app-composer .cs-chip[aria-pressed=true]:hover { background: var(--accent); color: #0d1430; }
+.app-composer .cs-chip[aria-pressed=true] span { color: inherit !important; }
+.app-composer .cs-bench { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; padding: 8px 12px 0 10px; }
+.app-composer .cs-tools { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; padding-bottom: 6px; }
+.app-composer .cs-set { display: flex; align-items: center; }
+.app-composer .cs-transport { margin-left: auto; }
+.app-composer .cs-icon { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: #d8dae0; }
+.app-composer .cs-icon:hover:not(:disabled) { background: var(--raise); }
+.app-composer .cs-icon:disabled { opacity: .32; cursor: default; }
+.app-composer .cs-count { min-width: 66px; text-align: center; font-size: 14px; }
+.app-composer .cs-step { min-width: 78px; text-align: right; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.app-composer .cs-play { min-width: 96px; margin-inline: 2px; padding: 0 14px 0 10px; }
+
+.app-composer .cs-grid { position: relative; min-height: 178px; overflow: auto; border-radius: 12px; background: #101114; user-select: none; -webkit-user-select: none; overscroll-behavior-x: contain; }
+.app-composer .cs-grid:focus-visible { outline-width: 2px; outline-offset: 1px; border-radius: 12px; }
+.app-composer .cs-sheet { position: relative; }
+.app-composer .cs-sheet svg { position: absolute; inset: 0; }
+.app-composer .cs-names { position: sticky; left: 0; z-index: 1; display: grid; grid-auto-rows: 44px; align-items: center; width: 36px; padding: 30px 0 0 9px; font-size: 14px; font-weight: 500; color: var(--soft); background: linear-gradient(90deg, #101114 72%, #10111400); pointer-events: none; }
+.app-composer .cs-grid text { font: 500 14px var(--sans); fill: var(--ink); }
+.app-composer .cs-grid .name, .app-composer .cs-grid .angle { text-anchor: middle; }
+.app-composer .cs-grid .angle { font-size: 13px; font-weight: 400; fill: #c9ccd4; }
+.app-composer .cs-rail { fill: #ffffff08; cursor: ew-resize; }
+.app-composer .cs-grid .tick { fill: #ffffff40; pointer-events: none; }
+.app-composer .wireline { stroke: #ffffff3d; stroke-width: 1.5; }
+.app-composer .cs-op { cursor: grab; touch-action: none; transition: opacity .2s; }
+.app-composer .cs-op.later { opacity: .42; }
+.app-composer .cs-op .box { fill: #31353d; }
+.app-composer .cs-op:hover .box { fill: #3d424c; }
+.app-composer .cs-op.joined .box { fill: #463b2a; }
+.app-composer .cs-op .bond { stroke: #e2b878; stroke-width: 3; }
+.app-composer .cs-op .dot { fill: #e2b878; stroke: #101114; stroke-width: 2; }
+.app-composer .cs-op .flip { fill: #e2b878; }
+.app-composer .cs-op .plus { stroke: #1d160b; stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.app-composer .cs-op .halo { fill: #101114; }
+.app-composer .cs-op .cross { stroke: #e2b878; stroke-width: 3.2; stroke-linecap: round; fill: none; }
+.app-composer .cs-op .meter { stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; fill: none; }
+.app-composer .cs-op .ring { fill: none; stroke: var(--accent); stroke-width: 2; }
+.app-composer .cs-spot { pointer-events: none; }
+.app-composer .cs-spot .cursor { fill: #ffffff0f; stroke: #fff; stroke-width: 1.6; }
+.app-composer .cs-spot .land { fill: #8fb0ff33; stroke: var(--accent); stroke-width: 1.6; }
+.app-composer .cs-spot .wedge { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.app-composer .cs-grid .pend { fill: var(--accent); }
+.app-composer .cs-head { pointer-events: none; }
+.app-composer .needle { stroke: #fff; stroke-width: 1.5; opacity: .8; }
+.app-composer .grip { fill: #fff; }
+.app-composer .cs-inspect { display: flex; align-items: center; gap: 12px; min-height: 58px; font-size: 14px; }
+.app-composer .cs-inspect > b { font-size: 16px; font-weight: 600; min-width: 30px; }
+.app-composer .cs-inspect p { flex: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.35; color: #c9ccd4; }
+.app-composer .cs-inspect p b { font-weight: 600; color: var(--ink); }
+.app-composer .cs-inspect .btn { flex: none; margin-left: auto; padding: 0 14px; font-size: 14px; }
+.app-composer .cs-wire { display: flex; align-items: center; gap: 6px; color: var(--soft); }
+.app-composer .cs-wire select { width: 66px; padding: 0 6px; }
+.app-composer .cs-turn { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.app-composer .cs-turn input[type=range] { flex: 1; min-width: 60px; height: 40px; margin: 0; accent-color: var(--accent); }
+.app-composer .cs-turn .cs-angle { flex: none; width: 82px; }
+.app-composer [aria-invalid=true] { border-color: var(--bad); }
+.app-composer .cs-ghost { position: absolute; left: 0; top: 0; z-index: 5; display: grid; place-items: center; min-width: 44px; height: 40px; padding: 0 8px; border-radius: 10px; background: var(--accent); color: #0d1430; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px #000a; pointer-events: none; }
+.app-composer .cs-ghost[hidden] { display: none; }
+.app-composer .cs-ghost.out { background: var(--bad); color: #2a0a05; }
+.app-composer .cs-ghost.out::after { content: 'Delete'; font-weight: 500; }
+.app-composer.cs-dragging, .app-composer.cs-dragging * { cursor: grabbing; }
+
+.app-composer .app-side > section { display: grid; gap: 22px; }
+.app-composer .app-side > section[hidden], .app-composer .btn[hidden] { display: none; }
+.app-composer .app-side .seg button { min-height: 40px; }
+.app-composer .cs-block { display: grid; gap: 8px; }
+.app-composer .cs-note { font-size: 14px; color: var(--soft); }
+.app-composer .cs-note a, .app-composer .truth a { color: var(--accent); }
+.app-composer .cs-discs { padding-top: 4px; }
+.app-composer .cs-discs canvas { margin-inline: auto; }
+.app-composer .cs-phase { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 5px 0; font-size: 13px; color: var(--soft); }
+.app-composer .cs-phase i { grid-column: 1 / -1; height: 6px; border-radius: 3px; }
+.app-composer .cs-fit { display: grid; gap: 14px; font-size: 14px; }
+.app-composer .cs-map { width: 100%; height: auto; }
+.app-composer .cs-map .couple { stroke: #ffffff24; stroke-width: 1.5; fill: none; }
+.app-composer .cs-map .live { stroke: #e2b878; stroke-width: 3; }
+.app-composer .cs-map .site { fill: #ffffff45; }
+.app-composer .cs-map .used { fill: #f1ece2; }
+.app-composer .cs-map text { font: 600 13px var(--sans); fill: #1d1a16; text-anchor: middle; }
+.app-composer .cs-stats { grid-template-columns: 1fr 1fr; }
+.app-composer .cs-stats b { font-size: 26px; }
+.app-composer .cs-warn { padding: 14px; border-radius: 12px; background: #3a2a24; color: #ffd8cc; }
+.app-composer .cs-pairs { display: grid; gap: 7px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.app-composer .cs-pairs .row { display: grid; grid-template-columns: minmax(46px, auto) minmax(0, 1fr) 42px; gap: 10px; align-items: center; }
+.app-composer .cs-pairs .bars { display: grid; gap: 2px; }
+.app-composer .cs-pairs .bars i { height: 12px; min-width: 1px; border-radius: 0 4px 4px 0; }
+.app-composer .cs-pairs .num { text-align: right; line-height: 1.12; color: var(--soft); }
+.app-composer .cs-pairs p { font-size: 14px; color: var(--soft); }
+.app-composer i.ideal { background: #a7abb4; }
+.app-composer i.real { background: var(--c3); }
+.app-composer .cs-source { margin: 0; padding: 14px; max-height: 300px; overflow: auto; border-radius: 12px; background: #0f1013; line-height: 1.55; }
+.app-composer textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #0f1013; color: var(--ink); font-size: 16px; line-height: 1.45; resize: vertical; }
+.app-composer .cs-error { font-size: 14px; color: var(--bad); }
+.app-composer .cs-error:empty { display: none; }
+
+@container app (max-width: 760px) {
+  .app-composer .app-layout { grid-template-rows: auto auto; }
+  .app-composer .cs-main { display: block; }
+  .app-composer .cs-stage { position: sticky; top: 0; z-index: 2; height: 316px; }
+  .app-composer .cs-top { padding: 10px 10px 10px 16px; }
+  .app-composer .cs-pick { width: 132px; }
+  .app-composer .cs-top .cs-key { position: absolute; grid-column: auto; left: 16px; right: 16px; bottom: 10px; }
+  .app-composer .cs-editor { grid-template-columns: minmax(0, 1fr); }
+  .app-composer .cs-palette { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); padding: 12px 12px 4px; }
+  .app-composer .cs-bench { padding: 6px 12px; }
+  .app-composer .cs-tools { gap: 2px 8px; justify-content: space-between; }
+  .app-composer .cs-transport { margin-left: 0; flex: 1 0 100%; justify-content: flex-end; }
+  .app-composer .cs-step { margin-right: auto; text-align: left; }
+  .app-composer .cs-inspect { flex-wrap: wrap; min-height: 66px; padding: 8px 0; }
+  .app-composer .cs-turn { flex-basis: 100%; order: 3; }
+}

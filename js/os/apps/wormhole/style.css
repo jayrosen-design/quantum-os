@@ -1,0 +1,17 @@
+.app-wormhole .wh-stage { background: linear-gradient(#0d1424, #0e1019 46%, #17100f 58%, #251713); }
+.app-wormhole .wh-over { inset: 0 0 auto; max-width: none; padding: 18px 20px 44px; background: linear-gradient(#0a0d16b3, #0a0d1666 60%, transparent); text-shadow: 0 1px 10px #000a; }
+.app-wormhole .wh-over h2 { font-size: clamp(21px, 4.2cqi, 30px); max-width: 16em; text-wrap: balance; }
+.app-wormhole .wh-over p { margin-top: 8px; max-width: 44ch; color: #d3d8e2; }
+.app-wormhole .wh-label { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; line-height: 1.25; pointer-events: none; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px #000c, 0 0 2px #000a; }
+.app-wormhole .wh-label b { display: block; font-size: 16px; font-weight: 600; }
+.app-wormhole .wh-label span { color: #d3d8e2; }
+.app-wormhole .riding .wh-label { display: none; }
+.app-wormhole .wh-views { position: absolute; left: 20px; bottom: 16px; background: #0f1013d9; }
+.app-wormhole .wh-views button { padding: 0 14px; white-space: nowrap; }
+.app-wormhole .app-side { gap: 26px; }
+.app-wormhole .app-side section, .app-wormhole .wh-top { display: grid; gap: 10px; }
+.app-wormhole .wh-go { min-height: 48px; font-size: 16px; }
+.app-wormhole .seg button { min-height: 40px; line-height: 1.15; }
+.app-wormhole .wh-note { font-size: 14px; color: var(--soft); }
+.app-wormhole .truth a:hover { color: #fff; }
+.app-wormhole .btn[hidden] { display: none; }

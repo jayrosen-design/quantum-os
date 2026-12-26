@@ -1,0 +1,178 @@
+/* How it works: seven scenes on the night ground. Each .cx is one scene; [data-slot] marks where its 3D subject sits. */
+.concepts { --ground: var(--night); background: var(--night); --accent: #f4f4f2; }
+.cx { position: relative; isolation: isolate; overflow: clip; min-height: max(620px, 100svh); display: grid; padding: clamp(64px, 9vh, 120px) var(--gutter); }
+.cx > canvas { position: absolute; inset: 0; z-index: -2; }
+.cx h2 { max-width: 13ch; }
+.cx-copy { display: grid; gap: clamp(16px, 2vw, 28px); align-content: start; }
+.cx-copy p { max-width: 44ch; color: #cfd2d9; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.46; }
+.cx-slot { pointer-events: none; }
+.concepts :focus-visible { outline-color: #f4f4f2; }
+
+/* 1. One qubit, close up */
+.cx-qubit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 4vw; align-items: center; }
+.cx-qubit h2 { font-size: clamp(42px, 6.2vw, 96px); letter-spacing: -.04em; line-height: .97; max-width: 9.5ch; }
+.cx-qubit .cx-slot { position: relative; justify-self: center; width: min(78svh, 100%); aspect-ratio: 1; }
+.odd { position: absolute; left: 50%; width: calc(50% + 2.6vw); display: flex; align-items: baseline; justify-content: flex-end; gap: 10px; border-top: 1px solid #ffffff38; padding-top: 6px; }
+.odd span { font-size: 15px; color: var(--soft); }
+.odd b { font-size: clamp(30px, 3.6vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1; min-width: 2.05em; text-align: right; }
+.odd.zero { top: 0; }
+.odd.one { bottom: 0; border-top: 0; border-bottom: 1px solid #ffffff38; padding: 0 0 6px; }
+.odd.zero b { color: var(--zero); }
+.odd.one b { color: var(--one); }
+.tip { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; }
+.tip::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; border: 1.5px solid #ffffffa6; transition: inset .25s var(--ease), border-color .25s; }
+.tip:hover::before { inset: 4px; border-color: #fff; }
+.tip:active { cursor: grabbing; }
+.tip:focus-visible { border-radius: 50%; }
+.tip span { position: absolute; left: 58px; top: 50%; translate: 0 -50%; white-space: nowrap; font-size: 15px; font-weight: 500; padding: 5px 12px; border-radius: 99px; background: #f4f4f2; color: #121316; transition: opacity .3s; }
+.tip.flip span { left: auto; right: 4px; top: -20px; }
+.tip.used span { opacity: 0; }
+@media (max-width: 860px) {
+  .cx-qubit { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 40px; }
+  .cx-qubit .cx-slot { width: min(100%, 56svh); margin: 34px 0 44px; }
+  .odd { width: 50%; }
+  .odd.zero { top: -40px; }
+  .odd.one { bottom: -40px; }
+}
+.cx-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.concepts .button { transition: background .2s, opacity .2s; }
+.concepts .button:disabled { opacity: .4; cursor: default; }
+
+/* 2. Reading: one wide apparatus, words along the bottom like a caption */
+.cx-measure { grid-template-rows: minmax(340px, 1fr) auto; gap: 20px; padding-bottom: clamp(44px, 8vh, 90px); }
+.cx-measure .words { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 6vw; align-items: end; }
+.cx-measure h2 { grid-column: 1 / -1; font-size: clamp(38px, 6.6vw, 104px); letter-spacing: -.045em; max-width: none; }
+.cx-measure .words p { max-width: 58ch; color: #cfd2d9; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.46; }
+.tally { position: absolute; left: 0; top: 0; width: 0; height: 0; white-space: nowrap; pointer-events: none; }
+.tally b { position: absolute; left: 30px; bottom: -6px; font-size: clamp(28px, 3.2vw, 50px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.tally span { position: absolute; left: 31px; top: 12px; font-size: 14px; color: var(--soft); line-height: 1.2; }
+.tally.zero b { color: var(--zero); }
+.tally.one b { color: var(--one); }
+.expected { position: absolute; left: 0; top: 0; width: 0; font-size: 14px; }
+.cx-measure .expected { margin-top: -72px; display: grid; justify-content: center; white-space: nowrap; }
+@media (max-width: 860px) {
+  .cx-measure { grid-template-rows: minmax(380px, 52svh) auto; }
+  .cx-measure .words { grid-template-columns: minmax(0, 1fr); }
+  .tally b { left: auto; right: -20px; bottom: 44px; }
+  .tally span { left: auto; right: -20px; top: auto; bottom: 26px; }
+}
+
+/* 3. Two qubits at the edges of the frame, the score between them */
+.cx-pair { grid-template-columns: minmax(180px, 1fr) minmax(0, 620px) minmax(180px, 1fr); align-items: center; gap: 0 3vw; padding-inline: 0; }
+.cx-pair .cx-slot { width: min(31vw, 66svh); aspect-ratio: 1; }
+.cx-pair .cx-slot:first-child, .cx-pair canvas + .cx-slot { justify-self: start; margin-left: -4vw; }
+.cx-pair .cx-slot:last-child { justify-self: end; margin-right: -4vw; }
+.cx-pair .words { grid-row: 1; grid-column: 2; display: grid; gap: clamp(16px, 2.4vh, 26px); justify-items: center; text-align: center; }
+.cx-pair h2 { font-size: clamp(36px, 4.6vw, 68px); max-width: 12ch; }
+.cx-pair .words > p { color: #cfd2d9; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.46; max-width: 50ch; }
+.score { width: 100%; }
+.score b { display: block; font-size: clamp(76px, 10vw, 150px); font-weight: 600; letter-spacing: -.055em; line-height: .9; color: #8d929d; transition: color .35s; }
+.score b i { display: inline-block; width: .62em; font-style: normal; text-align: center; }
+.score b i:last-child { text-align: left; width: .56em; }
+.score p { font-size: 15px; color: var(--soft); margin-bottom: 10px; max-width: none; }
+.score.over b { color: var(--ink); }
+.meter { position: relative; height: 62px; margin-top: 22px; font-size: 14px; color: var(--soft); text-align: left; }
+.meter::before, .meter i { content: ''; position: absolute; left: 0; top: 0; height: 8px; border-radius: 9px; }
+.meter::before { width: 100%; background: #ffffff1c; }
+.meter i { width: 100%; background: #8d929d; transform-origin: 0 50%; clip-path: inset(0 calc(100% - 100% * var(--s, .943)) 0 0 round 9px); transition: background .35s; }
+.over .meter i { background: #f4f4f2; }
+.meter span { white-space: nowrap; position: absolute; top: -7px; padding-top: 29px; }
+.meter .cap { left: 66.67%; translate: -100% 0; border-right: 2px solid #f4f4f2; padding-right: 9px; text-align: right; }
+.meter .top { left: 94.3%; translate: -100% 0; border-right: 2px solid #ffffff5c; padding-right: 9px; text-align: right; }
+
+.cx-range { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; width: 100%; font-size: 15px; text-align: left; }
+.cx-range output { font-weight: 500; font-variant-numeric: tabular-nums; }
+.cx-range input { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.cx-range input:active { cursor: grabbing; }
+.cx-range input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #f4f4f2 calc(var(--at, .5) * 100%), #ffffff38 0); }
+.cx-range input::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #f4f4f2 calc(var(--at, .5) * 100%), #ffffff38 0); }
+.cx-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -13.5px; border-radius: 50%; background: #f4f4f2; box-shadow: 0 0 0 6px var(--night); }
+.cx-range input::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: #f4f4f2; box-shadow: 0 0 0 6px var(--night); }
+@media (max-width: 860px) {
+  .cx-pair { grid-template-columns: minmax(0, 1fr); padding-inline: var(--gutter); gap: 26px; }
+  .cx-pair .words { grid-row: 2; grid-column: 1; }
+  .cx-pair .cx-slot { width: min(58vw, 28svh); }
+}
+
+/* 4. The wave tank fills the frame; words sit in the dark corner above it */
+.cx-waves { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; padding-bottom: 28px; min-height: max(700px, 100svh); }
+.cx-waves h2 { font-size: clamp(38px, 4.6vw, 72px); max-width: 9.5ch; }
+.cx-waves .cx-copy p { max-width: 32ch; padding-top: .5em; }
+.cx-waves .cx-slot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 176px; height: min(38vw, 46svh); }
+.answers { position: absolute; left: 0; top: 0; }
+.answers li { position: absolute; left: 0; top: 0; width: 0; display: grid; justify-items: center; white-space: nowrap; font-size: 14px; color: var(--soft); line-height: 1.3; }
+.answers b { font-size: clamp(13px, 1.5vw, 20px); font-weight: 600; letter-spacing: -.02em; color: #7d828d; transition: color .2s; }
+.answers li.lit b { color: var(--ink); }
+.answers span { font: 13px var(--mono); }
+.cx-waves .cx-range { position: absolute; bottom: 20px; }
+@media (max-width: 860px) {
+  .cx-waves .cx-slot { bottom: 158px; height: 250px; left: 14px; right: 14px; }
+  .cx-waves { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); gap: 16px; }
+  .cx-waves .cx-copy p { max-width: 44ch; }
+}
+
+/* 5. The lattice fills everything; one very large number */
+.cx-space { --room: 55vw; grid-template: auto minmax(120px, 1fr) auto / minmax(0, 1fr) auto; gap: 24px 5vw; padding-bottom: clamp(28px, 5vh, 56px); min-height: max(720px, 100svh); }
+.cx-space::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, color-mix(in srgb, var(--night) 94%, transparent) 20%, transparent 56%), radial-gradient(62% 56% at 0% 0%, color-mix(in srgb, var(--night) 92%, transparent) 45%, transparent); }
+.cx-space .cx-slot { position: absolute; inset: 0; }
+.cx-space > canvas { mask-image: linear-gradient(transparent, #000 13%, #000 88%, transparent); }
+.cx-space h2 { grid-column: 1 / -1; font-size: clamp(38px, 5vw, 76px); max-width: 11ch; }
+.cx-space .count { grid-row: 3; align-self: end; }
+.cx-space .count b { display: block; font-size: min(calc(var(--room) / (var(--chars, 5) * .57)), clamp(76px, 15vw, 230px)); font-weight: 600; letter-spacing: -.045em; line-height: .96; margin-left: -.03em; }
+.cx-space .count b.long { letter-spacing: -.02em; }
+.cx-space .count p { margin-top: 10px; max-width: none; font-size: clamp(17px, 1.35vw, 20px); color: #cfd2d9; }
+.cx-space .side { grid-row: 3; grid-column: 2; width: min(400px, 32vw); display: grid; gap: 18px; align-self: end; }
+.cx-space .side > p { color: #cfd2d9; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.46; }
+.drawn { position: absolute; left: 0; top: 0; white-space: nowrap; font: 13px var(--mono); padding: 5px 11px; margin: -40px 0 0 14px; border-radius: 99px; background: #f4f4f2; color: #121316; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.drawn.on { opacity: 1; }
+@media (max-width: 860px) {
+  .cx-space { --room: 88vw; grid-template: auto minmax(200px, 1fr) auto auto / minmax(0, 1fr); }
+  .cx-space .side { grid-row: 4; grid-column: 1; width: 100%; }
+  .cx-space::before { background: linear-gradient(0deg, color-mix(in srgb, var(--night) 93%, transparent) 42%, transparent 66%), linear-gradient(180deg, color-mix(in srgb, var(--night) 88%, transparent) 14%, transparent 34%); }
+}
+
+/* 6. Three clocks side by side under one line of type; the slider is the film's timeline */
+.cx-fade { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto; gap: clamp(20px, 3.4vh, 40px) 5vw; padding-bottom: clamp(30px, 5vh, 60px); min-height: max(760px, 100svh); }
+.cx-fade h2 { font-size: clamp(38px, 5vw, 76px); max-width: 10ch; }
+.cx-fade .cx-copy { max-width: 480px; padding-top: .4em; }
+.lanes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4vw; }
+.lanes li { display: grid; grid-template-rows: minmax(150px, 1fr) auto; gap: 14px; }
+.lanes .cx-slot { min-height: 0; }
+.lanes h3 { font-size: clamp(19px, 1.6vw, 24px); }
+.lanes p { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--soft); max-width: 36ch; }
+.lanes p b { color: var(--ink); font-weight: 600; }
+.lanes .gates { font-size: clamp(17px, 1.35vw, 20px); color: var(--ink); margin-top: 8px; }
+.cx-fade .cx-range { grid-column: 1 / -1; }
+.cx-fade .cx-range output { font-size: clamp(22px, 2.2vw, 34px); font-weight: 600; letter-spacing: -.03em; line-height: 1; align-self: end; }
+.cx-fade .cx-range span { align-self: end; }
+.marks { grid-column: 1 / -1; display: flex; justify-content: space-between; margin: -4px 0 0; font-size: 13px; color: var(--soft); }
+@media (max-width: 860px) {
+  .cx-fade { grid-template: auto auto auto auto / minmax(0, 1fr); }
+  .lanes { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .lanes li { grid-template: auto / 34vw minmax(0, 1fr); gap: 18px; align-items: center; }
+  .lanes .cx-slot { aspect-ratio: 1; }
+}
+
+/* 7. Many small spheres carry one large one; words on the right, mirroring the first scene */
+.cx-patch { grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); gap: 0 4vw; align-items: center; }
+.cx-patch > canvas { touch-action: pan-y; }
+.cx-patch .cx-slot { height: min(84svh, 58vw); }
+.cx-patch h2 { font-size: clamp(38px, 4.7vw, 76px); letter-spacing: -.035em; line-height: 1; max-width: none; }
+.outcome { min-height: 1.45em; color: var(--ink); font-size: 15px; }
+.versus { display: grid; grid-template-columns: auto auto 1fr; gap: 0 28px; }
+.versus dt { grid-row: 2; font-size: 14px; color: var(--soft); max-width: 17ch; line-height: 1.35; }
+.versus dd { grid-row: 1; font-size: clamp(34px, 3.4vw, 52px); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; }
+.concepts .cx-copy .versus + p { font-size: 14px; color: var(--soft); margin-top: -8px; }
+.cx-notes { padding: 0 var(--gutter) clamp(64px, 9vw, 120px); font-size: 15px; color: #cfd2d9; }
+.cx-notes details { max-width: 900px; border-top: 1px solid var(--line); }
+.cx-notes summary { min-height: 56px; display: flex; align-items: center; cursor: pointer; font-weight: 500; color: var(--ink); }
+.cx-notes ul { display: grid; gap: 12px; padding-bottom: 20px; }
+.cx-notes li { max-width: 76ch; }
+.cx-notes a { color: var(--ink); }
+@media (max-width: 860px) {
+  .cx-patch { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cx-patch .cx-slot { height: min(54svh, 112vw); }
+}
+
+/* Labels that follow the 3D have nowhere to go when it can't be drawn */
+.no-webgl .concepts :is(.tally, .expected, .answers, .tip, .drawn) { display: none; }

@@ -1,0 +1,24 @@
+.app-grover .app-stage { background: radial-gradient(120% 90% at 50% 62%, #22262f 0%, #14161b 48%, #0e0f12 100%); }
+.app-grover .app-over { display: grid; gap: 6px; max-width: min(400px, calc(100% - 40px)); }
+.app-grover .app-over p { font-size: 15px; color: #cdd1d9; min-height: 4.4em; }
+
+.app-grover .pin { position: absolute; left: 0; top: 0; padding: 3px 9px; border-radius: 8px; background: #000000a8; font-size: 13px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.app-grover .pin[hidden] { display: none; }
+.app-grover .pin.average { background: none; color: #dfe5f2; padding: 0; text-shadow: 0 1px 4px #000; }
+
+.app-grover .rival { position: absolute; left: 20px; bottom: 18px; display: flex; align-items: flex-end; gap: 12px; pointer-events: none; }
+.app-grover .rival canvas { width: auto; height: auto; flex: none; }
+.app-grover .rival p { font-size: 13px; line-height: 1.35; color: #cdd1d9; max-width: 170px; text-shadow: 0 1px 4px #000; }
+.app-grover .rival b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.app-grover .app-side > * { flex: none; }
+.app-grover .app-side > .btn { width: 100%; min-height: 46px; }
+.app-grover .btn-row .btn { flex: 1; padding: 0 8px; font-size: 14px; white-space: nowrap; }
+.app-grover .hint { font-size: 14px; color: var(--soft); }
+.app-grover .fields { display: grid; gap: 14px; }
+.app-grover .fields .seg { grid-column: 1 / -1; }
+.app-grover .truth ul { display: grid; gap: 8px; }
+.app-grover a { color: var(--accent); }
+@container app (max-width: 760px) {
+  .app-grover .app-over h2 { font-size: 20px; }
+}

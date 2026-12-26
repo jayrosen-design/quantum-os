@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sample machine page</title>
+<link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/machine.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.min.js" } }</script></head><body><main></main><script type="module">
+import { render } from '../js/site/machine-page.js';
+import * as model from './sample/model.js';
+import data from './sample/data.js';
+import { byId } from '../js/machines/index.js';
+render(byId('ibm'), data, model).mount(document.querySelector('main'));
+</script></body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "inside-quantum",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node dev/serve.mjs",
+    "test": "node --test 'test/**/*.test.js'"
+  }
+}

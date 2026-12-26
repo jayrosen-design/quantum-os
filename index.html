@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside quantum computers</title>
+<meta name="claude:search" content="An immersive 3D website that takes apart quantum computers and chips from sixteen companies, from IBM and Google to IonQ and PsiQuantum, and explains how each is built, programmed and run. It includes Bloch OS, a simulated quantum operating system with working demos of teleportation, time crystals, traversable wormholes, search, factoring, chemistry and error correction. Product-page style with scroll-driven exploded views.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/machine.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/concepts.css">
+<link rel="stylesheet" href="css/os-ui.css">
+<link rel="stylesheet" href="css/os.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.min.js" } }</script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="home" href="#">Inside Quantum</a>
+  <a class="wide" href="#how">How it works</a>
+  <a href="#machines">Machines</a>
+  <a class="wide" href="#compare">Compare</a>
+  <a href="#os">Bloch OS</a>
+  <button type="button" id="motion" aria-label="Pause motion"></button>
+</header>
+<main id="view" tabindex="-1">
+  <section class="boot band"><h1>Inside quantum computers</h1><p class="lede">Sixteen machines, taken apart. Loading the first one.</p></section>
+</main>
+<footer class="foot dark" id="foot">
+  <div class="wrap">
+    <nav aria-label="All machines" id="foot-nav"></nav>
+    <p>An independent educational project, not affiliated with or endorsed by any company shown. Company names, product names and logos belong to their owners and are shown only to identify the machines. The 3D models are illustrative reconstructions from public descriptions: simplified, not to scale, and with logos placed where they are easy to see. Bloch OS runs entirely on your device as a classical simulation of small quantum systems.</p>
+  </div>
+</footer>
+<p class="webgl-note" role="status">This browser has 3D graphics turned off, so the models can't be drawn. Everything else on the page still works.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

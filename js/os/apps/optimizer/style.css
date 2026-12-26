@@ -1,0 +1,30 @@
+.app-optimizer .op-main { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.app-optimizer .op-stage { background: radial-gradient(85% 80% at 50% 55%, #2a2c31, #101114 82%); }
+.app-optimizer .app-over { display: grid; gap: 6px; }
+.app-optimizer .app-over p { font-size: 14px; max-width: 58ch; text-shadow: 0 0 8px #101114; }
+.app-optimizer .op-key { position: absolute; left: 12px; bottom: 10px; max-width: calc(100% - 24px); display: flex; align-items: center; gap: 10px; padding: 5px 10px; border-radius: 9px; background: #101114cc; font-size: 13px; color: var(--soft); pointer-events: none; }
+.app-optimizer .op-key[hidden] { display: none; }
+.app-optimizer .op-key i { width: 110px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2b2f36, #2c6f66 14%, #3f9b83 29%, #8aab62 43%, #d1a955 57%, #db7d42 71%, #e2463b); }
+.app-optimizer .op-strip { display: grid; gap: 6px; padding: 12px 20px; background: var(--win); border-top: 1px solid var(--line); }
+.app-optimizer .op-chips { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.app-optimizer .op-chips button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 2px; border: 0; border-radius: 9px; background: none; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.app-optimizer .op-chips button:hover, .app-optimizer .op-chips button:focus-visible { background: var(--raise); color: var(--ink); }
+.app-optimizer .op-chips button[aria-disabled=true] { cursor: default; }
+.app-optimizer .op-chips span { position: relative; width: 12px; height: 26px; border-radius: 4px; background: var(--zero); overflow: hidden; }
+.app-optimizer .op-chips span i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--one); }
+.app-optimizer .op-ends { display: flex; justify-content: space-between; gap: 12px; padding-left: 48px; }
+.app-optimizer .app-side > * { flex: none; }
+.app-optimizer .btn-row .btn { flex: 1 1 auto; }
+.app-optimizer .field .small { grid-column: 1 / -1; min-height: 2.9em; }
+.app-optimizer .stat b { font-size: 28px; }
+.app-optimizer .op-block { display: grid; gap: 8px; }
+.app-optimizer .op-rows { display: grid; gap: 6px; font-size: 14px; }
+.app-optimizer .op-rows > div { display: flex; justify-content: space-between; gap: 12px; }
+.app-optimizer .op-rows b { font-weight: 500; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.app-optimizer .truth a { color: var(--accent); }
+@container app (max-width: 760px) {
+  .app-optimizer .app-layout { grid-template-rows: auto auto; }
+  .app-optimizer .op-main { grid-template-rows: 400px auto; }
+  .app-optimizer .op-strip { padding-inline: 12px; }
+  .app-optimizer .op-chips { grid-template-columns: repeat(6, 1fr); }
+}

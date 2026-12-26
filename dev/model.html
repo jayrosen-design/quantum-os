@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Model contact sheet</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.min.js" } }</script>
+<style>body{margin:0;font:13px sans-serif;background:var(--g);color:var(--i)}main{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}figure{margin:0;position:relative;height:var(--h,260px)}figure.d{background:var(--d);color:#fff}canvas{width:100%;height:100%;display:block}figcaption{position:absolute;left:8px;top:6px}</style></head><body><main></main>
+<script type="module">
+// dev/model.html?hq&id=ibm            contact sheet of every shot, process step (p=1) and core step (p=.5)
+// &only=hero | chip | made2 | how1    one frame, full window     &tone=…  &p=0.3
+import { mountView } from '../js/core/stage.js';
+import { createKit } from '../js/core/kit.js';
+import { byId } from '../js/machines/index.js';
+const q = new URLSearchParams(location.search);
+const id = q.get('id') || 'sample';
+const only = q.get('only');
+const base = id === 'sample' ? './sample' : `../js/machines/${id}`;
+const meta = byId(id) || { tone: 'light', ground: '#eee', deep: '#112' };
+document.body.style.cssText = `--g:${meta.ground};--d:${meta.deep};--i:${meta.tone === 'dark' ? '#fff' : '#111'}`;
+const model = await import(`${base}/model.js`);
+const main = document.querySelector('main');
+if (only) { main.style.gridTemplateColumns = '1fr'; document.body.style.setProperty('--h', '100vh'); }
+const cell = (name, dark) => { if (only && only !== name) return null; const f = document.createElement('figure'); if (dark) f.className = 'd'; f.innerHTML = `<canvas></canvas><figcaption>${name}</figcaption>`; main.append(f); return f.firstChild; };
+const parts0 = model.buildMachine(createKit(meta.tone));
+for (const [name, shot] of Object.entries(parts0.shots)) {
+  const c = cell(name); if (!c) continue;
+  const m = model.buildMachine(createKit(meta.tone));
+  const e = shot.explode ?? (name === 'hero' ? 0 : 1);
+  for (const [k, p] of Object.entries(m.parts)) { const x = p.explode || [0, 0, 0]; p.object.position.add({ x: x[0] * e, y: x[1] * e, z: x[2] * e }); if ((shot.hide || []).includes(k)) p.object.visible = false; }
+  const v = mountView(c, { tone: meta.tone, fov: 28, fit: 1.25, shadows: true, position: shot.pos, target: shot.look, update: ({ t, dt }) => m.update?.({ t, dt, chapter: name }) });
+  v.root.add(m.object);
+}
+const seq = (build, tone, tag, n, p0) => { for (let i = 0; i < n; i++) { const c = cell(`${tag}${i}`, tone === 'dark'); if (!c) continue; const o = build(createKit(tone)); const cam = o.shots?.[i] || o.camera; const p = Number(q.get('p') ?? p0); const v = mountView(c, { tone, fov: 30, fit: 1.35, shadows: true, position: cam.pos, target: cam.look, update: ({ t, dt }) => o.update({ t, dt, step: i, p, s: i + p }) }); v.root.add(o.object); } };
+const data = (await import(`${base}/data.js`)).default;
+seq(model.buildProcess, meta.tone, 'made', data.made.steps.length, 1);
+seq(model.buildCore, 'dark', 'how', data.how.steps.length, 0.5);
+for (const c of data.chapters) { if (!parts0.shots[c.id]) throw new Error(`no shot for chapter ${c.id}`); if (!parts0.parts[c.part || c.id]) throw new Error(`no part for chapter ${c.id}`); }
+document.title = 'ready';
+</script></body></html>

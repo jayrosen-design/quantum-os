@@ -1,0 +1,40 @@
+.app-guide { background: #1b1917; }
+.app-guide .guide { min-height: 100%; }
+.app-guide header { position: relative; height: clamp(320px, 58cqh, 380px); overflow: clip; background: radial-gradient(70% 90% at 68% 42%, #4a4038, #211d1a 78%); }
+.app-guide header canvas { position: absolute; inset: 0; }
+.app-guide .hello { position: absolute; left: 34px; top: 34px; width: min(370px, calc(100% - 68px)); display: grid; gap: 14px; }
+.app-guide .hello h2 { font-size: 44px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.app-guide .hello p { font-size: 17px; line-height: 1.45; color: #eadfce; }
+.app-guide .btn.primary { background: #f6dfb4; color: #2a1f10; }
+.app-guide .btn.primary:hover { background: #fff0d2; }
+.app-guide .btn { min-height: 44px; background: #ffffff21; }
+.app-guide .btn:hover { background: #ffffff33; }
+.app-guide .note { position: absolute; right: 28px; bottom: 16px; max-width: 390px; text-align: right; font-size: 14px; line-height: 1.4; color: #d8cbb8; text-shadow: 0 1px 8px #1b1917; }
+.app-guide .pages { display: grid; gap: 38px; padding: 30px 34px 34px; }
+.app-guide .pages h3 { font-size: 24px; letter-spacing: -.025em; }
+.app-guide h4 { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.app-guide .soft { color: #b9afa2; margin-top: 4px; }
+.app-guide .tour { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 14px -12px 0; }
+.app-guide .tools .tour { grid-template-columns: repeat(2, 1fr); }
+.app-guide .tour button { display: flex; align-items: center; gap: 14px; width: 100%; height: 100%; padding: 12px; border: 0; border-radius: 18px; background: none; text-align: left; font-size: 14px; line-height: 1.35; color: #cfc6ba; }
+.app-guide .tour button:hover { background: #ffffff12; }
+.app-guide .tour b { display: block; margin-bottom: 2px; color: #fff; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.app-guide .art { flex: none; width: 60px; height: 60px; filter: drop-shadow(0 5px 9px #00000059); transition: transform .2s var(--ease); }
+.app-guide .tour button:hover .art { transform: scale(1.06); }
+.app-guide .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; font-size: 15px; color: #d6cdc1; }
+.app-guide .cols h4 { color: #fff; }
+.app-guide .keys dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin-top: 14px; align-items: center; }
+.app-guide .truth { background: #2a2623; }
+@container app (max-width: 760px) {
+  .app-guide header { height: 600px; }
+  .app-guide .hello { width: min(420px, calc(100% - 40px)); }
+  .app-guide .tour, .app-guide .tools .tour { grid-template-columns: 1fr; }
+  .app-guide .cols { grid-template-columns: 1fr; gap: 22px; }
+}
+@container app (max-width: 560px) {
+  .app-guide .hello { left: 20px; top: 24px; width: calc(100% - 40px); }
+  .app-guide .hello h2 { font-size: 42px; }
+  .app-guide .note { left: 20px; right: 20px; text-align: left; bottom: 18px; }
+  .app-guide .pages { padding: 26px 20px 28px; }
+  .app-guide .keys { display: none; }
+}

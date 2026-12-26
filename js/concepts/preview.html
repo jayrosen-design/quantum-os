@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Concepts preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/concepts.css">
+<script type="importmap">{ "imports": { "three": "../../vendor/three/three.min.js" } }</script></head><body><main id="how"></main><script type="module">
+// js/concepts/preview.html?hq        all seven scenes          &only=2   just the third one, so shots are quick
+import { renderConcepts } from './index.js';
+const only = new URLSearchParams(location.search).get('only');
+if (only !== null) document.head.append(Object.assign(document.createElement('style'), { textContent: `.concepts > .cx:not(:nth-child(${Number(only) + 1})) { display: none; }` }));
+window.stop3d = renderConcepts(document.querySelector('main'));
+</script></body></html>

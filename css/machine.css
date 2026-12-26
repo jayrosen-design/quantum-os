@@ -1,0 +1,115 @@
+/* Machine pages: one sticky stage behind scrolling chapters, then making, computing, software, evidence. */
+.machine { background: var(--ground); color: var(--ink); }
+/* The tour starts under the site bar, so the first screen is a whole screen. The hero is pulled up over the stage; the
+   stage itself keeps its height, so it stops at the end of the tour instead of covering what follows. */
+.tour { position: relative; margin-top: calc(-1 * var(--nav)); }
+.tour-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; --chapter: 0; }
+/* The page colour fades in behind the words, so they stay readable when hardware passes under them. */
+.tour-stage::before, .tour-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.tour-stage::before { background: linear-gradient(0deg, var(--ground) 4%, color-mix(in srgb, var(--ground) 78%, transparent) 17%, transparent 34%); opacity: calc(1 - var(--chapter)); z-index: 1; }
+.tour-stage::after { background: linear-gradient(90deg, var(--ground) 4%, color-mix(in srgb, var(--ground) 84%, transparent) 28%, transparent 50%); opacity: var(--chapter); }
+.tour-panel { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: var(--nav) var(--gutter); pointer-events: none; scroll-margin-top: calc(-1 * (var(--nav) + 12px)); }
+.tour-panel > * { pointer-events: auto; }
+.tour-hero { margin-top: -100vh; margin-top: -100svh; flex-direction: column; justify-content: space-between; align-items: stretch; padding-block: calc(var(--nav) + 2vh) 5vh; }
+.tour-hero .maker { --size: clamp(56px, 6vw, 92px); font-size: clamp(19px, 1.8vw, 26px); font-weight: 500; margin-bottom: .9em; }
+.tour-hero h1 { max-width: 56%; }
+.tour-hero .low { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.tour-hero .low .lede { max-width: 25ch; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.14; letter-spacing: -.025em; font-weight: 500; }
+.tour-hero .low p + p { justify-self: end; max-width: 38ch; }
+.tour-card { width: min(46%, 400px); }
+.tour-card h2 { font-size: clamp(30px, 3.3vw, 48px); margin-bottom: 18px; }
+.tour-card dl { display: grid; gap: 0; margin-top: 24px; }
+.tour-card dl div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.tour-card dd { text-align: right; font-weight: 500; }
+.pin { position: absolute; left: 0; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; pointer-events: none; opacity: 0; transition: opacity .35s; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.pin::before { content: ''; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); flex: none; }
+.pin span { padding: 5px 11px; border-radius: 99px; background: var(--ink); color: var(--ground); }
+.pin.on { opacity: 1; }
+.steps-dots { position: absolute; right: 8px; top: 50%; translate: 0 -50%; display: grid; z-index: 2; }
+.steps-dots::before { content: ''; position: absolute; inset: 4px 9px; border-radius: 99px; background: color-mix(in srgb, var(--ground) 72%, transparent); }
+.steps-dots a { position: relative; display: grid; place-items: center; width: 40px; height: 40px; }
+.steps-dots a::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .3; transition: opacity .3s, scale .3s; }
+.steps-dots a[aria-current]::before { opacity: 1; scale: 1.5; }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 40px clamp(24px, 4vw, 64px); }
+.figures b { display: block; white-space: nowrap; font-size: clamp(44px, 5.2vw, 76px); font-weight: 600; letter-spacing: -.045em; line-height: 1; margin-bottom: 12px; color: var(--accent); }
+.figures p { max-width: 26ch; }
+.machine sup a { position: relative; font-size: 13px; text-decoration: none; padding: 0 3px; color: var(--soft); }
+.machine sup a::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 40px; height: 40px; translate: -50% -50%; }
+
+.make { background: var(--ground2, var(--ground)); }
+.stepper { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; margin-top: clamp(28px, 4vw, 56px); }
+.stepper .stage { height: min(74vh, 660px); min-height: 380px; border-radius: 28px; overflow: clip; background: color-mix(in srgb, var(--ink) 6%, var(--ground)); position: relative; }
+.stepper ol { display: grid; }
+.stepper li { border-top: 1px solid var(--line); }
+.stepper li button { display: block; width: 100%; min-height: 52px; padding: 14px 0; border: 0; background: none; text-align: left; font-size: 19px; font-weight: 500; letter-spacing: -.015em; line-height: 1.25; opacity: .62; transition: opacity .25s; }
+.stepper li button:hover { opacity: 1; }
+.stepper li p { display: none; padding-bottom: 20px; color: var(--soft); font-size: 16px; }
+.stepper li.on button { opacity: 1; padding-bottom: 8px; }
+.stepper li.on p { display: block; }
+.stepper .track { height: 2px; background: transparent; margin-top: -1px; }
+.stepper li.on .track { background: linear-gradient(var(--accent), var(--accent)) 0 / calc(var(--p, 1) * 100%) 100% no-repeat; }
+.play { position: absolute; right: 16px; bottom: 16px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--ink); color: var(--ground); display: grid; place-items: center; }
+.play svg { width: 18px; height: 18px; }
+
+.compute { background: var(--deep); --ground: var(--deep); --accent: var(--bright); }
+.compute .stage { background: color-mix(in srgb, #fff 5%, var(--deep)); }
+
+.soft-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); margin-top: clamp(28px, 4vw, 56px); align-items: start; }
+.layers { display: grid; gap: 4px; }
+.layers li { padding: 18px 22px; border-radius: 6px; background: color-mix(in srgb, var(--accent) calc(9% + var(--i) * 5%), var(--ground)); }
+.layers li:first-child { border-radius: 20px 20px 6px 6px; }
+.layers li:last-child { border-radius: 6px 6px 20px 20px; }
+.layers b { font-weight: 600; display: block; }
+.layers span { font-size: 15px; }
+.code { border-radius: 20px; background: #15161a; color: #e9ebf0; overflow: clip; }
+.code header { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 20px; font-size: 14px; color: #aeb3bf; border-bottom: 1px solid #ffffff1c; }
+.code header button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: #ffffff17; color: #fff; font-size: 14px; }
+.code pre { margin: 0; padding: 20px; overflow-x: auto; font-size: 14px; line-height: 1.6; tab-size: 2; }
+.after-code { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 22px; }
+
+.evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 72px); margin-top: clamp(28px, 4vw, 56px); }
+.evidence li { padding: 16px 0; border-top: 1px solid var(--line); }
+.sources { margin-top: 56px; font-size: 14px; }
+.sources summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 500; }
+.sources ol { list-style: decimal; padding-left: 1.6em; display: grid; gap: 8px; }
+.next { display: block; text-decoration: none; background: var(--next); color: var(--next-ink); padding: clamp(56px, 8vw, 120px) var(--gutter); }
+.next span { display: block; font-size: 18px; margin-bottom: 8px; }
+.next b { font-size: clamp(40px, 7.4vw, 104px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.next:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+
+/* Tall narrow screens: the words sit below the model. mountTour() in machine-page.js uses the same query. */
+@media (max-width: 860px) and (orientation: portrait) {
+  .tour-panel { align-items: flex-end; padding-bottom: 18px; }
+  .tour-hero { align-items: stretch; }
+  .tour-hero h1 { max-width: none; }
+  .tour-hero .low { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .tour-hero .low p + p { justify-self: start; font-size: 15px; }
+  .tour-card { width: 100%; padding: 20px; border-radius: 22px; background: color-mix(in srgb, var(--ground) 90%, transparent); }
+  .tour-card p { font-size: 16px; line-height: 1.42; }
+  .tour-card h2 { margin-bottom: 10px; }
+  .tour-card dl { margin-top: 12px; }
+  .tour-card dl div { padding: 7px 0; font-size: 14px; }
+  .steps-dots, .tour-stage::after { display: none; }
+}
+/* A phone on its side: the words stay on the left, set smaller, and the hero words join them there. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .tour-hero { padding-block: calc(var(--nav) + 2px) 14px; }
+  .tour-hero .maker { --size: 42px; font-size: 16px; }
+  .tour-hero h1 { max-width: 44%; font-size: clamp(32px, 12vh, 60px); }
+  .tour-hero .low { grid-template-columns: minmax(0, 42%); gap: 8px; }
+  .tour-hero .low .lede { max-width: none; font-size: 18px; }
+  .tour-hero .low p + p { justify-self: start; font-size: 14px; line-height: 1.4; }
+  .tour-stage::before { display: none; }
+  .tour-stage::after { opacity: 1; background: linear-gradient(90deg, var(--ground) 30%, color-mix(in srgb, var(--ground) 84%, transparent) 44%, transparent 60%); }
+  .tour-card { width: 42%; }
+  .tour-card h2 { font-size: 26px; margin-bottom: 8px; }
+  .tour-card p { font-size: 15px; line-height: 1.4; }
+  .tour-card dl { margin-top: 10px; }
+  .tour-card dl div { padding: 5px 0; font-size: 14px; }
+  .steps-dots { display: none; }
+}
+@media (max-width: 860px) {
+  .stepper, .soft-grid, .evidence { grid-template-columns: minmax(0, 1fr); }
+  .stepper .stage { height: 52vh; min-height: 320px; }
+}

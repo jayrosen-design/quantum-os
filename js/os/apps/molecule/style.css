@@ -1,0 +1,32 @@
+.app-molecule .ml-main { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.app-molecule .ml-stage { background: radial-gradient(85% 75% at 50% 46%, #1d2427, #101114 80%); }
+.app-molecule .app-over { display: grid; gap: 6px; }
+.app-molecule .app-over p { font-size: 14px; max-width: 60ch; text-shadow: 0 0 8px #101114; }
+.app-molecule .ml-ruler, .app-molecule .ml-tag { position: absolute; left: 0; top: 0; pointer-events: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.app-molecule .ml-ruler { padding: 2px 9px; border-radius: 99px; background: #14181a; font-size: 14px; font-weight: 500; }
+.app-molecule .ml-tag { font-size: 13px; font-weight: 500; text-shadow: 0 0 6px #0b1a18, 0 0 3px #0b1a18; }
+.app-molecule .ml-curve { padding: 12px 20px 12px; background: var(--win); border-top: 1px solid var(--line); }
+.app-molecule .ml-slide { padding: 0 0 0 40px; }
+.app-molecule .ml-slide input { display: block; width: 100%; height: 40px; margin: -6px 0 -8px; accent-color: var(--accent); }
+.app-molecule .ml-ends { display: flex; justify-content: space-between; gap: 12px; padding-left: 48px; }
+.app-molecule .ml-ends output { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.app-molecule .app-side > * { flex: none; }
+.app-molecule .ml-block { display: grid; gap: 8px; }
+.app-molecule .btn-row .btn { flex: 1 1 auto; }
+.app-molecule .ml-meter { display: grid; gap: 10px; }
+.app-molecule .ml-scale { position: relative; height: 14px; border-radius: 7px; background: #0f1013; }
+.app-molecule .ml-zone { height: 100%; border-radius: 7px 0 0 7px; background: #235046; }
+.app-molecule .ml-key { display: flex; justify-content: space-between; margin-top: -4px; }
+.app-molecule .ml-scale > i { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; box-shadow: 0 0 0 2px var(--panel); transition: left .25s; }
+.app-molecule .ml-rows { display: grid; gap: 4px; font-size: 14px; }
+.app-molecule .ml-rows > div { display: flex; justify-content: space-between; gap: 12px; }
+.app-molecule .ml-rows span { display: flex; align-items: center; gap: 8px; }
+.app-molecule .ml-rows span i { width: 4px; height: 14px; border-radius: 2px; }
+.app-molecule .ml-rows b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.app-molecule .ml-terms { display: flex; flex-wrap: wrap; gap: 3px 16px; }
+.app-molecule .truth a { color: var(--accent); }
+@container app (max-width: 760px) {
+  .app-molecule .app-layout { grid-template-rows: auto auto; }
+  .app-molecule .ml-main { grid-template-rows: 400px auto; }
+  .app-molecule .ml-curve { padding-inline: 12px; }
+}

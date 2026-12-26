@@ -1,0 +1,69 @@
+/* Shared look for everything inside Bloch OS: surfaces, controls, charts. App styles build on these. */
+.os, .app {
+  color-scheme: dark;
+  --desk: #26282d;
+  --win: #17181b;
+  --panel: #1f2125;
+  --raise: #2b2e34;
+  --ink: #f2f2f0;
+  --soft: #a7abb4;
+  --line: #ffffff1f;
+  --accent: #8fb0ff;
+  --zero: #5b8cff;
+  --one: #e8663d;
+  --c1: #5b8cff;
+  --c2: #e8663d;
+  --c3: #2aa58a;
+  --c4: #c78a12;
+  --good: #35b58f;
+  --bad: #ff7a66;
+  color: var(--ink);
+  font: 400 15px/1.45 var(--sans);
+}
+.app { container: app / inline-size; position: relative; height: 100%; background: var(--win); overflow: auto; }
+.app h2 { font-size: 22px; letter-spacing: -.02em; line-height: 1.15; }
+.app h3 { font-size: 16px; letter-spacing: -.01em; }
+.app p { max-width: 64ch; }
+/* Standard layout: a stage with a control column. On narrow windows the column drops below the stage. */
+.app-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; height: 100%; min-height: 0; }
+.app-stage { position: relative; min-height: 0; overflow: clip; background: #101114; }
+.app-stage > canvas { position: absolute; inset: 0; }
+.app-side { display: flex; flex-direction: column; gap: 18px; padding: 20px; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--line); }
+.app-side > * { flex: none; }
+.app-over { position: absolute; left: 20px; top: 18px; max-width: min(440px, calc(100% - 40px)); pointer-events: none; }
+@container app (max-width: 760px) {
+  .app-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(320px, 58cqh) auto; height: auto; min-height: 100%; }
+  .app-side { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--raise); color: var(--ink); font-weight: 500; text-decoration: none; transition: background .15s; }
+.btn:hover { background: #393d45; }
+.btn.primary { background: var(--accent); color: #0d1430; }
+.btn.primary:hover { background: #a9c2ff; }
+.btn:disabled { opacity: .42; cursor: default; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg { display: flex; padding: 3px; border-radius: 12px; background: #0f1013; gap: 2px; }
+.seg button { flex: 1; min-height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--soft); font-size: 14px; font-weight: 500; }
+.seg button[aria-pressed=true], .seg button[aria-selected=true] { background: var(--raise); color: var(--ink); }
+.field { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14px; }
+.field output { font-weight: 500; font-variant-numeric: tabular-nums; }
+.field input[type=range] { grid-column: 1 / -1; width: 100%; height: 28px; margin: 0; accent-color: var(--accent); }
+.field select, .app select, .app input[type=text], .app input[type=number] { min-height: 40px; width: 100%; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #0f1013; color: var(--ink); font-size: 16px; }
+.field select { grid-column: 1 / -1; }
+.stat b { display: block; font-size: 34px; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14px; color: var(--soft); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; }
+.truth { border-radius: 12px; background: var(--raise); font-size: 14px; }
+.truth summary { min-height: 44px; display: flex; align-items: center; padding: 0 14px; cursor: pointer; font-weight: 500; }
+.truth > :not(summary) { padding: 0 14px 12px; color: #cfd2d9; }
+.mono { font-family: var(--mono); font-size: 13px; }
+.chart { position: relative; }
+.chart svg { display: block; overflow: visible; }
+.chart text { fill: var(--soft); font: 13px var(--sans); font-variant-numeric: tabular-nums; }
+.chart .grid { stroke: var(--line); }
+.chart .axis { stroke: #ffffff52; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.chart .mark, .chart .cross { stroke: #ffffff80; stroke-dasharray: 3 3; }
+.chart-tip { position: absolute; padding: 6px 10px; border-radius: 8px; background: #000; color: #fff; font-size: 13px; pointer-events: none; white-space: nowrap; z-index: 3; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--soft); padding-bottom: 6px; }
+.chart-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: currentColor; }
+.chart-legend i.dash { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 8px); }

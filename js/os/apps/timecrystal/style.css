@@ -1,0 +1,32 @@
+.app-timecrystal .tc-stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; background: radial-gradient(90% 70% at 50% 34%, #23262d, #101114 78%); }
+.app-timecrystal .tc-scene { position: relative; min-height: 0; overflow: clip; }
+.app-timecrystal .tc-scene > canvas { position: absolute; inset: 0; }
+.app-timecrystal .tc-intro { display: grid; gap: 6px; padding: 18px 20px 0; }
+.app-timecrystal .tc-intro p { max-width: 560px; font-size: 14px; }
+.app-timecrystal .tc-transport { display: flex; align-items: center; gap: 8px; padding: 6px 20px 16px; }
+.app-timecrystal .tc-key { display: flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 13px; color: var(--soft); }
+.app-timecrystal .tc-key i { width: 16px; height: 7px; margin-left: 8px; border-radius: 3px; background: #3c4048; }
+.app-timecrystal .tc-key .zero { background: var(--zero); }
+.app-timecrystal .tc-key .one { background: var(--one); }
+.app-timecrystal .tc-count { margin-left: auto; color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.app-timecrystal .tc-strips { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 18px; padding: 4px 20px 8px; }
+.app-timecrystal .tc-name { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; padding: 0 0 6px 12px; font-size: 13px; color: var(--soft); }
+.app-timecrystal .tc-name b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.app-timecrystal .tc-name i { width: 9px; height: 9px; border-radius: 50%; }
+.app-timecrystal .tc-verdict { font-size: 19px; font-weight: 600; letter-spacing: -.015em; }
+.app-timecrystal .tc-verdict::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 9px; border-radius: 50%; background: var(--good); }
+.app-timecrystal .tc-verdict[data-state=soft]::before { background: var(--soft); }
+.app-timecrystal .tc-verdict[data-state=melted]::before { background: none; box-shadow: inset 0 0 0 2px var(--bad); }
+.app-timecrystal .tc-verdict + p { min-height: 4.4em; margin-top: 4px; }
+.app-timecrystal .tc-choice { display: grid; gap: 8px; font-size: 14px; }
+.app-timecrystal .field .small { grid-column: 1 / -1; }
+.app-timecrystal .app-side h3 { margin-bottom: 8px; }
+.app-timecrystal .app-side > * { flex: none; }
+.app-timecrystal .truth a { color: var(--accent); }
+@container app (max-width: 760px) {
+  .app-timecrystal .app-layout { grid-template-rows: auto auto; }
+  .app-timecrystal .tc-stage { grid-template-rows: auto 290px auto auto; }
+  .app-timecrystal .tc-strips { gap: 10px; padding-inline: 12px; }
+  .app-timecrystal .tc-transport { flex-wrap: wrap; padding-inline: 12px; }
+  .app-timecrystal .tc-key { order: 1; margin-left: 0; }
+}

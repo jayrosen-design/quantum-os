@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>App harness</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/os-ui.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.min.js" } }</script>
+<style>html,body{height:100%;background:#26282d}</style></head><body><script type="module">
+// dev/app.html?id=teleport   one Bloch OS app filling the window, without the shell
+const id = new URLSearchParams(location.search).get('id');
+document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `../js/os/apps/${id}/style.css` }));
+const { mount } = await import(`../js/os/apps/${id}/index.js`);
+const root = document.createElement('div');
+root.className = `app app-${id}`;
+document.body.append(root);
+const log = (...a) => console.log('[os]', ...a);
+window.app = mount(root, { open: (...a) => log('open', ...a), notify: (t) => log('notify', t), log: (t) => log('log', t) }, {});
+</script></body></html>

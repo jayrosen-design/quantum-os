@@ -1,0 +1,40 @@
+.app-shor .app-stage { background: radial-gradient(110% 80% at 50% 48%, #262932 0%, #15171c 52%, #0e0f12 100%); }
+.app-shor .app-over { display: grid; gap: 6px; }
+.app-shor .app-over p { font-size: 15px; color: #cdd1d9; }
+
+.app-shor .mark { position: absolute; left: 0; top: 0; padding: 3px 9px; border-radius: 8px; background: #000000a8; font-size: 13px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+
+.app-shor .letter { position: absolute; left: 20px; right: 20px; bottom: 16px; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.app-shor .letter p { font-size: 14px; color: #cdd1d9; text-align: center; text-shadow: 0 1px 4px #000; }
+.app-shor .tiles { display: flex; gap: 6px; perspective: 600px; }
+.app-shor .tile { position: relative; width: 44px; height: 52px; transform-style: preserve-3d; transition: transform .7s var(--ease); }
+.app-shor .tile i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; background: #2f333c; backface-visibility: hidden; font: 500 18px var(--mono); }
+.app-shor .tile i + i { transform: rotateX(180deg); background: #f3f1ea; color: #14161b; font: 600 26px var(--sans); }
+.app-shor .open .tile { transform: rotateX(180deg); }
+
+.app-shor .app-side > * { flex: none; }
+.app-shor .app-side > .btn { width: 100%; min-height: 46px; }
+.app-shor .hint { font-size: 14px; color: var(--soft); }
+.app-shor .field .seg { grid-column: 1 / -1; }
+
+.app-shor .working { display: grid; gap: 0; font-size: 14px; }
+.app-shor .working div { display: grid; grid-template-columns: 108px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.app-shor .working dt { color: var(--soft); }
+.app-shor .working dd { font-variant-numeric: tabular-nums; }
+.app-shor .working dd b { font-weight: 600; }
+.app-shor .verdict { font-size: 14px; min-height: 4.4em; }
+
+.app-shor .gap { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.app-shor .gap table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.app-shor .gap th { text-align: left; font-weight: 400; color: var(--soft); padding: 4px 8px 4px 0; vertical-align: bottom; }
+.app-shor .gap td { padding: 7px 8px 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.app-shor .gap td:first-child { white-space: nowrap; }
+.app-shor .gap p { color: #cfd2d9; }
+.app-shor .truth ul { display: grid; gap: 8px; }
+.app-shor a { color: var(--accent); }
+@container app (max-width: 760px) {
+  .app-shor .app-layout { grid-template-rows: minmax(430px, 66cqh) auto; }
+  .app-shor .app-over h2 { font-size: 20px; }
+  .app-shor .app-over p { font-size: 14px; }
+  .app-shor .tile { width: 38px; height: 46px; }
+}

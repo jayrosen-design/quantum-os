@@ -1,0 +1,26 @@
+# Where the logos came from
+
+Downloaded on 25 December 2026. Each logo belongs to its company and is used here only to identify that company's machine.
+
+| File | Source |
+| --- | --- |
+| ibm | commons.wikimedia.org, `IBM_logo.svg` |
+| microsoft | commons.wikimedia.org, `Microsoft_logo_(2012).svg` |
+| intel | commons.wikimedia.org, `Intel_logo_2023.svg` |
+| google | quantumai.google, page header |
+| rigetti | rigetti.com, page header |
+| dwave | dwavequantum.com, page header |
+| ionq | ionq.com, page header |
+| infleqtion | infleqtion.com, theme file |
+| quantinuum | quantinuum.com, page header |
+| quera | quera.com, page header |
+| psiquantum | psiquantum.com, page header (PNG) |
+| xanadu | xanadu.ai, page header (PNG) |
+| pasqal, pasqal-mark | pasqal.com, page header and theme file |
+| atom | atom-computing.com, page header |
+| amazon | aws.amazon.com/braket, page header |
+| iqm | iqm.tech, page header (PNG) |
+
+Changes: empty margins were trimmed, and the neutral ink was set to one dark (`-dark`) and one white (`-white`) version.
+IBM and Intel are all white in `-white`, apart from Intel's light blue square. Brand colours were otherwise left alone.
+On the Pasqal and IQM models the logo is tinted to look like a lit sign.

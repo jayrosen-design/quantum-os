@@ -1,0 +1,24 @@
+.app-surfacecode .sc-stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: radial-gradient(80% 60% at 46% 30%, #262b36, #101114 80%); }
+.app-surfacecode .sc-intro { display: grid; gap: 6px; padding: 18px 20px 0; }
+.app-surfacecode .sc-intro p { font-size: 14px; }
+.app-surfacecode .sc-scene { position: relative; min-height: 0; overflow: clip; }
+.app-surfacecode .sc-scene > canvas { position: absolute; inset: 0; }
+.app-surfacecode .sc-tag { position: absolute; left: 0; top: 0; text-align: center; font-size: 13px; line-height: 1.3; pointer-events: none; white-space: nowrap; color: var(--soft); font-variant-numeric: tabular-nums; }
+.app-surfacecode .sc-tag b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.app-surfacecode .sc-story { min-height: 86px; padding: 0 20px 16px; display: grid; align-content: start; gap: 2px; }
+.app-surfacecode .sc-story p { font-size: 14px; color: #cfd2d9; }
+.app-surfacecode .sc-verdict { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.app-surfacecode .sc-verdict[data-state=saved] { color: #5fe0b6; }
+.app-surfacecode .sc-verdict[data-state=lost] { color: var(--bad); }
+.app-surfacecode .sc-tip { margin-top: -10px; }
+.app-surfacecode .sc-choice { display: grid; gap: 8px; font-size: 14px; }
+.app-surfacecode .app-side > * { flex: none; }
+.app-surfacecode .app-side h3 { margin-bottom: 8px; }
+.app-surfacecode .app-side a { color: var(--accent); }
+.app-surfacecode .sc-bare { stroke: #9aa0ab; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.app-surfacecode .sc-here { stroke: var(--panel); stroke-width: 2; }
+.app-surfacecode .chart text { font-size: 13px; }
+@container app (max-width: 760px) {
+  .app-surfacecode .app-layout { grid-template-rows: 560px auto; }
+  .app-surfacecode .sc-story { min-height: 108px; }
+}
