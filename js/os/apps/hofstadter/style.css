@@ -1,0 +1,11 @@
+.app-hofstadter .hb-stage { background: radial-gradient(95% 85% at 50% 48%, #2b2a31 0%, #1a191e 52%, #0f0e12 100%); }
+.app-hofstadter .app-over p { margin-top: 6px; color: #d3d0d8; }
+.app-hofstadter .hb-go { min-height: 48px; font-size: 16px; }
+.app-hofstadter .app-side section { display: grid; gap: 12px; }
+.app-hofstadter .soft { font-size: 14px; color: var(--soft); }
+.app-hofstadter .hb-tag { position: absolute; left: 0; top: 0; font-size: 13px; color: #d3d0d8; white-space: nowrap; pointer-events: none; }
+.app-hofstadter .hb-tip { position: absolute; transform: translate(-50%, calc(-100% - 14px)); padding: 7px 12px; border-radius: 10px; background: #f3f1ee; color: #1b1a1f; font-size: 14px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+.app-hofstadter .hb-key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.app-hofstadter .hb-key button { min-height: 44px; border: 0; border-radius: 10px; background: var(--c); color: #101114; font-size: 16px; font-weight: 600; }
+.app-hofstadter .hb-key button[aria-pressed=true] { outline: 3px solid #fff; outline-offset: 2px; }
+.app-hofstadter .truth a { color: var(--accent); }

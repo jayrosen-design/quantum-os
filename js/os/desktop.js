@@ -14,42 +14,73 @@ export const phone = () => small.matches;
 const SAND = `
 uniform vec2 res; uniform vec4 stones; uniform float phase; uniform float day;
 const float K = 150.0;
+const vec3 SUN = vec3(-0.565, 0.602, 0.565);
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float soft(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y);
+}
+float layers(vec2 p) { float s = 0.0, k = 0.5; for (int i = 0; i < 5; i++) { s += k * soft(p); p = p * 2.13 + 7.7; k *= 0.52; } return s; }
 vec3 ripple(vec2 p, vec2 s) {
   vec2 d = p - s; float r = length(d) + 1e-4; float a = 1.0 / sqrt(1.0 + r * 2.6); float f = K * r - phase;
   return a * vec3(cos(f), -sin(f) * d / r);
 }
+float height(vec2 p) { return ripple(p, stones.xy).x + ripple(p, stones.zw).x; }
 float rock(vec2 p, vec2 s, float size) {
   vec2 d = p - s; float th = atan(d.y, d.x);
   return length(d * vec2(1.0, 1.16)) / (size * (1.0 + 0.07 * sin(th * 2.0 + size * 90.0) + 0.045 * sin(th * 3.0 + 1.3)));
 }
+/** Sand under a stone: its shadow, sharp where it starts and soft at the far end, and the dark crease where they touch. */
+float shelter(vec2 p, vec2 s, float size) {
+  float dark = 0.0;
+  for (int i = 0; i < 9; i++) {
+    float k = float(i) / 8.0, wide = 0.05 + 0.42 * k;
+    float q = rock(p + SUN.xy * size * 1.25 * k, s, size) / sqrt(1.02 - 0.72 * k * k);
+    dark = max(dark, smoothstep(1.0 + wide, 1.0 - wide, q) * (1.0 - 0.35 * k));
+  }
+  return (1.0 - 0.74 * dark) * (1.0 - 0.55 * smoothstep(1.5, 0.96, rock(p, s, size)));
+}
 vec3 basalt(vec3 ground, vec2 p, vec2 s, float size) {
-  float shade = smoothstep(1.75, 0.55, rock(p - vec2(0.45, -0.5) * size, s, size));
-  ground *= 1.0 - 0.62 * shade;
   float q = rock(p, s, size);
-  vec2 d = (p - s) / size;
-  vec3 n = normalize(vec3(d * 1.05, sqrt(max(0.02, 1.0 - min(q * q, 1.0))) * 1.25));
-  float lit = max(0.0, dot(n, normalize(vec3(-0.5, 0.62, 0.6))));
-  float speck = hash(floor(p * 900.0)) * 0.035;
-  vec3 stone = vec3(0.085, 0.078, 0.074) + vec3(0.40, 0.355, 0.31) * lit * lit * lit + speck * lit;
+  if (q > 1.0) return ground;
+  vec2 d = (p - s) / size, u = d * 2.4 + size * 60.0;
+  float e = 0.03, rough = layers(u), pits = smoothstep(0.62, 0.8, soft(u * 9.0));
+  vec2 bump = vec2(layers(u + vec2(e, 0.0)) - rough, layers(u + vec2(0.0, e)) - rough) / e;
+  vec3 n = normalize(vec3(d * 1.05 - bump * 0.16, sqrt(max(0.02, 1.0 - min(q * q, 1.0))) * 1.25));
+  float key = max(0.0, dot(n, SUN)), up = 0.5 + 0.5 * n.z;
+  float shine = pow(max(0.0, dot(n, normalize(SUN + vec3(0.0, 0.0, 1.0)))), 26.0) * (0.25 + 0.75 * rough);
+  vec3 skin = mix(vec3(0.150, 0.138, 0.130), vec3(0.330, 0.300, 0.270), rough) * (1.0 - 0.45 * pits);
+  vec3 stone = skin * (0.42 * up + 1.75 * key * key) + vec3(0.42, 0.36, 0.29) * shine;
+  stone += vec3(0.20, 0.155, 0.110) * smoothstep(0.55, 1.0, q) * (1.0 - up) * 1.4; // light thrown up by the sand
   return mix(ground, stone, smoothstep(1.0, 0.975, q));
 }
 void main() {
   vec2 p = gl_FragCoord.xy / res.y;
   vec2 c = vec2(0.5 * res.x / res.y, 0.5);
   vec3 h = ripple(p, stones.xy) + ripple(p, stones.zw);
-  vec3 n = normalize(vec3(-h.yz * 0.8, 1.0));
-  float lit = dot(n, normalize(vec3(-0.62, 0.66, 0.62)));
-  float grain = hash(gl_FragCoord.xy) - 0.5;
+  // Every grain of sand leans its own way and has its own colour.
+  vec2 fine = floor(p * 620.0), coarse = floor(p * 330.0 + 0.5);
+  vec2 lean = vec2(hash(fine), hash(fine + 9.1)) + vec2(hash(coarse + 3.3), hash(coarse + 5.7)) - 1.0;
+  float drift = layers(p * 5.0) - 0.48;
+  vec3 n = normalize(vec3(-h.yz * 0.8 + lean * 0.14 + drift * 0.35, 1.0));
+  float lit = dot(n, SUN);
+  // Ridges shade the furrows behind them.
+  float ridge = 0.0;
+  for (int i = 1; i <= 5; i++) { float s = 0.0042 * float(i); ridge = max(ridge, height(p + SUN.xy * s) - h.x - s * 105.0); }
+  float shade = 1.0 - 0.30 * smoothstep(0.0, 1.1, ridge);
+  float hollow = 0.90 + 0.10 * smoothstep(-1.6, 0.6, h.x); // less sky reaches the bottom of a furrow
   float pool = 1.0 - smoothstep(0.1, 1.25, length((p - c - vec2(-0.32, 0.26)) * vec2(0.78, 1.0)));
   vec3 low = vec3(0.150, 0.124, 0.104);
   vec3 mid = vec3(0.475, 0.395, 0.312);
   vec3 top = vec3(0.900, 0.775, 0.610);
-  float k = clamp(lit * 0.62 + 0.08, 0.0, 1.0);
+  float k = clamp(lit * 0.66 * shade * hollow + 0.105, 0.0, 1.0);
   vec3 col = k < 0.5 ? mix(low, mid, k * 2.0) : mix(mid, top, k * 2.0 - 1.0);
-  col *= mix(0.34, 1.0, pool);
-  col += grain * 0.034;
+  float kind = hash(fine + 21.0);
+  col *= kind > 0.93 ? vec3(0.80, 0.77, 0.77) : kind < 0.08 ? vec3(1.09, 1.08, 1.06) : vec3(1.0); // dark minerals, pale quartz
+  float glint = step(0.9985, hash(fine + 40.0)) * pow(0.5 + 0.5 * sin(phase * 1.3 + hash(fine) * 60.0), 6.0);
   float size = res.x < res.y * 0.8 ? 0.62 : 1.0;
+  float open = shelter(p, stones.xy, 0.058 * size) * shelter(p, stones.zw, 0.041 * size);
+  col = (col + vec3(1.0, 0.90, 0.74) * glint * 0.85 * lit) * mix(0.34, 1.0, pool) * open;
   col = basalt(col, p, stones.xy, 0.058 * size);
   col = basalt(col, p, stones.zw, 0.041 * size);
   gl_FragColor = vec4(col * day, 1.0);
@@ -76,7 +107,7 @@ export function mountWallpaper(canvas) {
     if (resting && speed < 0.02) view.setActive(false);
   };
   const view = mountView(canvas, {
-    dprCap: 1.5,
+    dprCap: 1.5, look: { ao: 0, blur: 0 },
     update: ({ dt }) => {
       speed = damp(speed, resting ? 0 : 1, 2.2, dt);
       time += dt * speed;

@@ -1,6 +1,7 @@
 // The light in the fall. The room is computed in the shader instead of read from a picture, so daylight can turn into
 // night while you scroll, and every polished part mirrors and shades the round plates above and below it.
 import * as THREE from 'three';
+import { weather } from '../../core/surface.js';
 
 const DISCS = 6;
 
@@ -144,6 +145,7 @@ export function createStudio(discs) {
     const m = new THREE.MeshStandardMaterial({ color, metalness, roughness, side, emissive: color, emissiveIntensity: emissive });
     if (turned) m.defines.TURNED = '';
     m.onBeforeCompile = (shader) => {
+      weather(shader, m);
       Object.assign(shader.uniforms, uniforms);
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <envmap_physical_pars_fragment>', ROOM)

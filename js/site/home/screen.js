@@ -7,7 +7,7 @@ const SPINS = 10;
 const KICKS = 60;
 const WEAK = 0.04; // each kick turns the spins 4% too little
 const START = 0b0110100111;
-const APPS = ['composer', 'teleport', 'wormhole', 'timecrystal', 'molecule', 'grover', 'shor', 'optimizer', 'surfacecode'];
+const APPS = ['composer', 'teleport', 'wormhole', 'timecrystal', 'waves', 'orbital', 'vortex', 'hofstadter', 'echo', 'braid', 'molecule', 'grover', 'shor', 'optimizer', 'surfacecode'];
 const W = 1600;
 const H = 1000;
 

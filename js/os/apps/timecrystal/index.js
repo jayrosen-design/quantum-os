@@ -4,6 +4,7 @@ import { RoundedBoxGeometry } from 'three';
 import { mountView, motion } from '../../../core/stage.js';
 import { createKit } from '../../../core/kit.js';
 import { lineChart } from '../../../core/charts.js';
+import { weather } from '../../../core/surface.js';
 import { clamp, el, ramp } from '../../../core/util.js';
 import {
   Ring, autocorrelation, correlatorSeries, lockedPeak, makeSample, randomPattern, spectrum, uncoupledZ,
@@ -33,6 +34,7 @@ function glowing(kit, glow, roughness) {
   m.emissive = new THREE.Color(0xffffff);
   m.emissiveIntensity = glow;
   m.onBeforeCompile = (s) => {
+    weather(s, m);
     s.fragmentShader = s.fragmentShader.replace(
       '#include <emissivemap_fragment>',
       '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance *= vColor.rgb;\n#endif',

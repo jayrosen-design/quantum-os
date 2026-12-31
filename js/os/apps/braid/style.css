@@ -1,0 +1,12 @@
+.app-braid .kc-stage { background: radial-gradient(90% 80% at 50% 42%, #eff4f5 0%, #d9e3e6 55%, #bccbd0 100%); }
+.app-braid .app-over h2 { color: #14201f; }
+.app-braid .app-over p { margin-top: 6px; color: #3f4f52; }
+.app-braid .kc-now { position: absolute; left: 20px; right: 20px; bottom: 16px; font-size: 15px; font-weight: 500; color: #203033; pointer-events: none; }
+.app-braid .kc-go { min-height: 48px; font-size: 16px; }
+.app-braid .app-side section { display: grid; gap: 12px; }
+.app-braid .kc-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.app-braid .kc-pick, .app-braid .kc-swaps .btn { padding: 0 8px; font-size: 14px; }
+.app-braid .kc-pick[aria-pressed=true] { background: #8f2434; }
+.app-braid .kc-swaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.app-braid .btn:disabled { opacity: 0.45; }
+.app-braid .truth a { color: var(--accent); }

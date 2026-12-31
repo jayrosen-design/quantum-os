@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mountView, motion } from '../../../core/stage.js';
 import { createKit } from '../../../core/kit.js';
 import { barChart, lineChart } from '../../../core/charts.js';
+import { weather } from '../../../core/surface.js';
 import { clamp, damp, el, lerp, ramp } from '../../../core/util.js';
 import { rng } from '../../../quantum/sim.js';
 import {
@@ -38,6 +39,7 @@ const ordinal = (n) => `${n.toLocaleString('en-US')}${n % 100 > 10 && n % 100 < 
 function officeMaterial(kit) {
   const m = kit.paint(0xdfe1df, { roughness: 0.62 });
   m.onBeforeCompile = (s) => {
+    weather(s, m);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt; varying vec3 vFace;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = (instanceMatrix * vec4(position, 1.)).xyz; vFace = normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt; varying vec3 vFace;')

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { barChart } from '../../../core/charts.js';
 import { createKit } from '../../../core/kit.js';
 import { mountView } from '../../../core/stage.js';
+import { weather } from '../../../core/surface.js';
 import { clamp, damp, el } from '../../../core/util.js';
 import { noiseOf } from '../../../quantum/backends.js';
 import { bits } from '../../../quantum/sim.js';
@@ -41,7 +42,11 @@ const JOBS = [ // button, name in the queue, circuit
 /** Shaded like a solid, but lit from inside in its own instance colour. */
 function glowing() {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.4 });
-  m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = diffuseColor.rgb * 0.62;'); };
+  m.userData.finish = { scatter: 0 }; // the colour is a reading, so nothing may wash it out
+  m.onBeforeCompile = (s) => {
+    weather(s, m);
+    s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = diffuseColor.rgb * 0.62;');
+  };
   return m;
 }
 
@@ -63,6 +68,7 @@ function processor(canvas) {
     table.remove(scene.group);
     scene.group.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
+      if (o.isInstancedMesh) o.dispose(); // its matrices and colours are buffers of their own
       if (o.material && !o.material.userData.shared && !(o.material.map && o.material.map.userData.shared)) o.material.dispose();
     });
     scene = null;

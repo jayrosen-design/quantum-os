@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three';
 import { mountView, motion } from '../../../core/stage.js';
 import { createKit } from '../../../core/kit.js';
+import { weather } from '../../../core/surface.js';
 import { clamp, damp, el, ramp } from '../../../core/util.js';
 import { Estimator, correct, crossing, makeCode, matchingGraph, strike } from './physics.js';
 
@@ -26,6 +27,7 @@ function glowing(glow, roughness, sheen = 1) {
     color: 0xffffff, roughness, specularIntensity: sheen, emissive: 0xffffff, emissiveIntensity: glow,
   });
   m.onBeforeCompile = (s) => {
+    weather(s, m);
     s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance *= vColor.rgb;\n#endif');
   };
   return m;

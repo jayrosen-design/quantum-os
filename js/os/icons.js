@@ -33,6 +33,22 @@ function funnel() {
   return rings + spokes;
 }
 
+/** A closed curve that passes over and under itself: short pieces, drawn from the back to the front. */
+function threads(at, count, colour, width, edge) {
+  const pieces = Array.from({ length: count }, (_, i) => {
+    const pts = [0, 0.5, 1.12].map((d) => at((i + d) / count));
+    const d = `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`;
+    return { z: pts[1][2], svg: `<path d="${d}" stroke="${edge}" stroke-width="${width + 4}"/><path d="${d}" stroke="${colour(i / count, pts[1][2])}" stroke-width="${width}" stroke-linecap="round"/>` };
+  });
+  return `<g fill="none">${pieces.sort((a, b) => a.z - b.z).map((q) => q.svg).join('')}</g>`;
+}
+const trefoil = (u) => {
+  const t = 2 * Math.PI * u;
+  return [60 + 13.2 * (Math.sin(t) + 2 * Math.sin(2 * t)), 57 + 13.2 * (Math.cos(t) - 2 * Math.cos(2 * t)), -Math.sin(3 * t)];
+};
+/** The first eight rows of a Sierpinski triangle: the shape of the damage in Quantum Echo. */
+const HEAP = Array.from({ length: 8 }, (_, r) => Array.from({ length: r + 1 }, (__, k) => [60 + (k - r / 2) * 11.4, 22 + r * 10.8, r, k]).filter(([, , , k]) => (k & (r - k)) === 0)).flat();
+
 // tile: [top colour, bottom colour]. art(ref) returns the picture; ref('name') points at one of `paint`.
 const ICONS = {
   composer: {
@@ -90,6 +106,58 @@ const ICONS = {
         <path d="M68 72L82 76L60 97Z" fill="#0f5a78"/>
         <path d="M54.500 49.500V68" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".85"/>
       </g>`;
+    },
+  },
+  waves: {
+    tile: ['#3f78b4', '#0b2039'],
+    paint: { wall: ['#f1ead9', '#b9ad93'], dot: ['r', '#ffffff', '#ffe2a8', '#f0a13a'] },
+    art: (ref) => `
+      <g fill="none" stroke-linecap="round" stroke-width="4.400">${[43, 77].flatMap((y) => [13, 24, 35, 46].map((r, i) => `<path d="M${54 + r * 0.42} ${y - r * 0.91}A${r} ${r} 0 0 1 ${54 + r * 0.42} ${y + r * 0.91}" stroke="${i % 2 ? '#ffb347' : '#9fc6ff'}" opacity="${1 - i * 0.17}"/>`)).join('')}
+        <path d="M17 34V86M30 34V86" stroke="#9fc6ff" opacity=".8"/></g>
+      <g filter="${ref('drop')}" fill="${ref('wall')}"><rect x="44" y="12" width="10" height="24" rx="4"/><rect x="44" y="50" width="10" height="20" rx="4"/><rect x="44" y="84" width="10" height="24" rx="4"/></g>
+      <g filter="${ref('drop')}"><circle cx="99" cy="60" r="7.500" fill="${ref('dot')}"/></g>`,
+  },
+  orbital: {
+    tile: ['#eef1f8', '#aab6cf'],
+    paint: { lobe: ['r', '#d7e4ff', '#5b8cff', '#1f44b4'], ring: ['r', '#ffe6ad', '#eda72c', '#9a5a05'], core: ['r', '#ffffff', '#fff4dc', '#ffc96b'] },
+    art: (ref) => `
+      <g filter="${ref('drop')}">
+        <path d="M60 60C38 46 36 15 60 15S82 46 60 60Z" fill="${ref('lobe')}"/>
+        <path d="M60 60C38 74 36 105 60 105S82 74 60 60Z" fill="${ref('lobe')}"/>
+        <path d="M60 48C88 48 104 52 104 60S88 72 60 72 16 68 16 60 32 48 60 48Z" fill="${ref('ring')}"/>
+        <path d="M46 47C40 34 44 18 60 18" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".65"/>
+      </g>
+      <circle cx="60" cy="60" r="5.500" fill="${ref('core')}"/>`,
+  },
+  vortex: {
+    tile: ['#2c7682', '#05171b'],
+    paint: { halo: ['r', '#9ff0ea55', '#5cc9cf1f', '#5cc9cf00'] },
+    art: (ref) => `
+      <circle cx="60" cy="60" r="50" fill="${ref('halo')}"/>
+      <g filter="${ref('drop')}">${threads(trefoil, 72, (u, z) => `hsl(${((u * 3 * 360) % 360).toFixed(0)} 78% ${(66 + 8 * z).toFixed(0)}%)`, 9, '#06232a')}</g>`,
+  },
+  hofstadter: {
+    tile: ['#4b4954', '#131217'],
+    paint: { blue: ['#5f97ff', '#1f56d8'], red: ['#ff7a4d', '#cf3413'] },
+    art: (ref) => {
+      const wing = (fill, turn) => `<path d="M57 57C57 44 50 37 40 34C31 31 22 25 17 18C16 34 22 50 57 57Z" fill="${fill}" transform="${turn}"/>`;
+      const small = (fill, turn) => `<path d="M17 36C19 49 27 56 40 58.500C27 58.500 19 58 14 57C14 50 15 43 17 36Z" fill="${fill}" transform="${turn}"/><path d="M50 34C53 37 56 41 57 47V31C55 33 53 34 50 34Z" fill="#ffd23f" transform="${turn}"/>`;
+      const [a, b, c, d] = ['', 'translate(120 0) scale(-1 1)', 'translate(0 120) scale(1 -1)', 'translate(120 120) scale(-1 -1)'];
+      return `<g filter="${ref('drop')}">${wing(ref('red'), a)}${wing(ref('blue'), b)}${wing(ref('blue'), c)}${wing(ref('red'), d)}${small('#ffb02e', a)}${small('#35d0c4', b)}${small('#35d0c4', c)}${small('#ffb02e', d)}</g>`;
+    },
+  },
+  echo: {
+    tile: ['#fdfbf6', '#d3cabb'],
+    paint: { x: ['r', '#ffc9bd', '#e8432a', '#96200d'], z: ['r', '#c4eef0', '#1c8b97', '#07434c'] },
+    art: (ref) => `<g filter="${ref('drop')}">${HEAP.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.900" fill="${ref(r % 2 ? 'z' : 'x')}"/>`).join('')}</g>`,
+  },
+  braid: {
+    tile: ['#e6eff1', '#8ba7af'],
+    paint: {},
+    art: (ref) => {
+      const rope = (side) => (u) => [60 + side * 21 * Math.cos(3 * Math.PI * u), 15 + 90 * u, side * Math.sin(3 * Math.PI * u)];
+      const two = (u) => (u < 0.5 ? rope(1)(u * 2) : rope(-1)(Math.min(1, u * 2 - 1)));
+      return `<g filter="${ref('drop')}">${threads(two, 84, (u, z) => (u < 0.5 ? `hsl(352 72% ${(47 + 8 * z).toFixed(0)}%)` : `hsl(187 78% ${(33 + 7 * z).toFixed(0)}%)`), 14, '#dfe9ec')}</g>`;
     },
   },
   molecule: {

@@ -1,8 +1,9 @@
 # Inside quantum computers
 
 A 3D website that takes apart the quantum hardware of sixteen companies, plus Bloch OS, a demonstration quantum
-operating system. Its apps run small quantum simulations in the browser: teleportation, time crystals, a traversable
-wormhole model, search, factoring, chemistry, optimization and error correction.
+operating system. Its apps run quantum simulations in the browser: teleportation, time crystals, a traversable wormhole
+model, matter waves, electron clouds, superfluid whirlpools, the Hofstadter butterfly, spreading damage, braided
+particles, search, factoring, chemistry, optimization and error correction.
 
 ![The home page. A gold and steel quantum refrigerator hangs beside the title "Inside quantum computers".](docs/images/home.jpg)
 
@@ -89,10 +90,10 @@ what has and hasn't been shown so far, with numbered sources.
 
 ## Bloch OS
 
-A pretend operating system for a quantum computer, with windows, a dock, a launcher and twelve apps. You choose which
+A pretend operating system for a quantum computer, with windows, a dock, a launcher and eighteen apps. You choose which
 machine it emulates. Perfect qubits are there for comparison.
 
-![The Bloch OS desktop with a terminal showing measurement results and a wormhole simulation](docs/images/bloch-os.jpg)
+![The Bloch OS desktop with two windows open: a colourful fractal butterfly and two linked whirlpools in a superfluid](docs/images/bloch-os.jpg)
 
 | | |
 | --- | --- |
@@ -100,6 +101,12 @@ machine it emulates. Perfect qubits are there for comparison.
 | **Circuit Studio.** Build a circuit and compare perfect qubits with an emulated machine | **Teleporter.** Move a quantum state from Earth to Mars using entanglement and two ordinary bits |
 | ![Wormhole](docs/images/app-wormhole.jpg) | ![Time Crystal](docs/images/app-timecrystal.jpg) |
 | **Wormhole.** Send a qubit through a simulated traversable wormhole | **Time Crystal.** Kick a ring of spins and watch it answer every second beat |
+| ![Wave Tank](docs/images/app-waves.jpg) | ![Electron Cloud](docs/images/app-orbital.jpg) |
+| **Wave Tank.** Send one particle through gaps, walls and chaos | **Electron Cloud.** Cut open the shapes an electron makes round an atom |
+| ![Superfluid](docs/images/app-vortex.jpg) | ![Fractal Butterfly](docs/images/app-hofstadter.jpg) |
+| **Superfluid.** Tie a whirlpool in a knot and see it come undone | **Fractal Butterfly.** Every energy an electron can have in a magnetic field |
+| ![Quantum Echo](docs/images/app-echo.jpg) | ![Knot Computer](docs/images/app-braid.jpg) |
+| **Quantum Echo.** Change one qubit in 9,025 and follow the damage | **Knot Computer.** Compute by tying the paths of particles in knots |
 | ![Molecule Lab](docs/images/app-molecule.jpg) | ![Quantum Search](docs/images/app-grover.jpg) |
 | **Molecule Lab.** Find the shape of a molecule from its electrons | **Quantum Search.** Find one item in 1,024 after 25 checks |
 | ![Code Breaker](docs/images/app-shor.jpg) | ![Optimizer](docs/images/app-optimizer.jpg) |
@@ -117,6 +124,12 @@ machine it emulates. Perfect qubits are there for comparison.
 | Teleporter | The full teleportation circuit, with an adjustable link quality | 3 qubits |
 | Wormhole | Exact evolution of two entangled copies of a small model of Majorana particles | 7 or 10 particles a side |
 | Time Crystal | The repeating circuit from a 2022 experiment, closed into a ring | 10, 12 or 14 qubits a ring |
+| Wave Tank | The Schrödinger equation for one particle in two dimensions | 256 × 256 points, which 16 qubits could hold |
+| Electron Cloud | The exact electron states of hydrogen, alone and mixed | 64 × 64 × 64 points, which 18 qubits could hold |
+| Superfluid | The Gross–Pitaevskii equation for a cloud of atoms sharing one state, with every whirlpool thread traced and its knot named | 64 × 64 × 64 points |
+| Fractal Butterfly | The energy bands of an electron on a square grid of atoms in a magnetic field, and the whole number on every gap | Every fraction p/q up to the detail you choose |
+| Quantum Echo | How one change spreads through a circuit of Clifford gates, which an ordinary computer can follow exactly | 9,025 qubits, 47 steps |
+| Knot Computer | The exact matrix of a braid of Fibonacci anyons, and the knot's Jones polynomial at one point | 4 particles |
 | Molecule Lab | Electron integrals, then a tuned quantum circuit, checked against an exact solution | H₂, HeH⁺, H₃⁺ and H₄ |
 | Quantum Search | Grover's algorithm, gate by gate | Up to 10 qubits, 1,024 items |
 | Code Breaker | Shor's algorithm: order finding, then ordinary arithmetic | 15, 21, 33 and 35 |
@@ -141,7 +154,7 @@ flowchart TB
   home -.-> concepts["How it works, 7 scenes<br/>js/concepts"]
   home -.-> machines["16 machines<br/>js/machines"]
   page -.-> machines
-  os -.-> apps["12 apps<br/>js/os/apps"]
+  os -.-> apps["18 apps<br/>js/os/apps"]
   machines -.->|"error rates"| sim["Quantum simulator<br/>js/quantum"]
   concepts --> sim
   apps --> sim
@@ -193,11 +206,49 @@ flowchart TB
     render --> copy["Copy the picture into<br/>the scene's own canvas"]
   end
   frame --> speed{"Frames too slow?"}
-  speed -->|yes| lower["Lower the resolution a step"]
+  speed -->|yes| lower["Drop some effects,<br/>then lower the resolution"]
 ```
 
 Ambient motion stops when the visitor presses pause or their system asks for reduced motion. `js/core/stage.js` holds
 all of this.
+
+### From a 3D scene to a finished picture
+
+Each scene is lit and photographed as if it stood in a studio. Everything here is worked out on the graphics card, with
+no photographs or texture files.
+
+```mermaid
+flowchart TB
+  subgraph scene["The scene"]
+    direction TB
+    sky["Sky and lamps<br/>sky.js"]
+    skin["Surface detail<br/>surface.js"]
+    shadow["Soft shadows<br/>stage.js"]
+    floor["Mirror floor<br/>floor.js"]
+    dust["Dust<br/>air.js"]
+  end
+  scene -->|"colours brighter than white,<br/>and the depth of every point"| camera
+  subgraph camera["The camera: lens.js"]
+    direction LR
+    ao["Ambient occlusion<br/>and light shafts"] --> glare["Glare"] --> blur["Motion blur"] --> grade["Colour<br/>grading"]
+  end
+  camera --> canvas(["The scene's canvas"])
+```
+
+| Effect | How it is done |
+| --- | --- |
+| Sky | A high-dynamic-range sky with clouds and softboxes, one for light pages and one for dark. Metal and glass mirror it |
+| Surface detail | Procedural noise gives every material small bumps (a normal map) and smudges and scratches (a roughness map). It is drawn at the size that suits the distance, so close-ups stay sharp |
+| Subsurface scattering | Plastic and ceramic let the main light in a little way, so they turn gently from light to dark, and thin parts glow when lit from behind |
+| Soft shadows | Sharp where things touch, softer with distance, as under a wide lamp |
+| Reflections | The floor shows a second drawing of the scene, upside down, that blurs with height |
+| Ambient occlusion | Corners and gaps darken by how much of the sky they can see |
+| Light shafts and dust | The main light shows in the air of the dark rooms. Both are decoration, and both clear for close-ups |
+| Glare and motion blur | Light above white spreads a little, and fast turns smear as they would in a film camera |
+| Colour grading | A gentle contrast curve, a slight tint and fine grain. Black, middle grey and white stay put |
+
+Slow devices drop the reflections and light shafts first, then the rest, then resolution. Phones and tablets start one
+step down.
 
 ### How a machine is put together
 
@@ -251,7 +302,7 @@ sequenceDiagram
   T-->>You: Bars and results
 ```
 
-The nine experiment apps run their own calculations instead of using this queue, so they can animate each step.
+The fifteen experiment apps run their own calculations instead of using this queue, so they can animate each step.
 
 ### From a published error rate to a noisy result
 
@@ -287,7 +338,7 @@ that drift, spread and build up in ways this leaves out.
 | `js/os` | Bloch OS: desktop, windows and one folder per app in `apps/` |
 | `js/concepts` | The "How it works" scenes on the home page |
 | `js/site` | The home page and the machine page layout |
-| `js/core` | Shared 3D stage, model parts, charts and logos |
+| `js/core` | Shared 3D stage, its camera, sky, surfaces, floor and dust, model parts, wave pictures, charts and logos |
 | `css` | Styles for the site and Bloch OS. Each app keeps its own beside its code |
 | `test` | Tests for the simulator and the physics |
 | `dev` | Local server and pages for viewing one model or app alone |
@@ -300,13 +351,14 @@ shape listed in `js/core/logos.js`. To add an app, give it a folder with `index.
 
 ## Tests
 
-`npm test` runs 155 tests with Node's own test runner. They compare the simulations with known results, such as exact
+`npm test` runs 192 tests with Node's own test runner. They compare the simulations with known results, such as exact
 energies and textbook formulas, and check the Circuit Studio compiler and the Terminal commands. They do not
 cover the 3D models or page layout, which were checked by eye in Chromium.
 
 ## Please note
 
 - The 3D models are illustrations built from public descriptions. They are simplified and not to scale.
+- Light shafts and dust in the dark rooms are there for the look. They stand for nothing in the machines.
 - No quantum computer is involved. Every app is a simulation, and its "What's real here" note says what is simplified.
 - The companies' code samples were checked against documentation where possible. They have not been run with the companies' own software.
 - Company names and logos belong to their owners and only identify the machines. No company endorses this project.

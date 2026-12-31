@@ -92,7 +92,8 @@ html[data-view=os] #view { position: fixed; inset: 0; height: 100dvh; outline: 0
 .os.covered .os-dock { translate: -50% calc(100% + 14px); }
 .os.covered .os-dock::before { content: ''; position: absolute; inset: -14px 0 100%; }
 .os.covered .os-dock:is(:hover, :focus-within) { translate: -50% 0; }
-@media (max-width: 860px) { .os { --icon: 48px; } }
+@media (max-width: 1160px) { .os { --icon: 48px; } }
+@media (max-width: 1010px) { .os-dock { flex-wrap: wrap; justify-content: center; width: max-content; max-width: 512px; } .os-dock hr { display: none; } } /* two rows of nine */
 
 .os-hint { position: absolute; left: 50%; bottom: 104px; translate: -50% 0; padding: 9px 16px; border-radius: 99px; background: #1c1916a6; color: #efe6d8; font-size: 15px; white-space: nowrap; }
 .os-hint[hidden] { display: none; }

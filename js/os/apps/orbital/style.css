@@ -1,0 +1,15 @@
+.app-orbital .ob-stage { background: radial-gradient(90% 80% at 50% 52%, #2a2f3a 0%, #171a21 48%, #0c0d11 100%); }
+.app-orbital .app-over p { margin-top: 6px; color: #cdd1d9; }
+.app-orbital .ob-go { min-height: 48px; font-size: 16px; }
+.app-orbital .app-side section { display: grid; gap: 12px; }
+.app-orbital .soft { font-size: 14px; color: var(--soft); }
+.app-orbital .ob-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.app-orbital .ob-pick { padding: 0 8px; font-size: 14px; }
+.app-orbital .ob-pick[aria-pressed=true] { background: #3a4a72; }
+.app-orbital .ob-levels line { stroke: #ffffff3d; stroke-width: 1.5; }
+.app-orbital .ob-levels line.on { stroke: var(--accent); stroke-width: 3; }
+.app-orbital .ob-levels path { fill: var(--accent); stroke: var(--accent); stroke-width: 2; }
+.app-orbital .ob-levels text { fill: var(--soft); font-size: 13px; }
+.app-orbital .ob-scale { position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #cdd1d9; pointer-events: none; }
+.app-orbital .ob-scale i { display: block; height: 7px; margin-bottom: 4px; border: solid #cdd1d9; border-width: 0 1.5px 1.5px; }
+.app-orbital .truth a { color: var(--accent); }

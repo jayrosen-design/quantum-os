@@ -83,6 +83,12 @@ const PAY = {
   wormhole: 'Send a qubit into a simulated wormhole and see how much comes out.',
   teleport: 'Destroy a state here, rebuild it over there.',
   timecrystal: 'Kick a chain of spins and hear it answer at half the beat.',
+  vortex: 'Tie a whirlpool in a knot, then see it come undone.',
+  orbital: 'Cut open the shapes an electron makes round an atom.',
+  hofstadter: 'Walk round a fractal made of every energy an electron can have.',
+  waves: 'Send one particle through gaps, walls, crystals and chaos.',
+  echo: 'Change one qubit out of 9,025 and follow the damage.',
+  braid: 'Compute by tying the paths of particles in knots.',
   composer: 'Drop gates on wires and watch the odds change.',
   grover: 'See the right answer grow while the wrong ones fade.',
   shor: 'Find the hidden rhythm that breaks a code.',
@@ -108,7 +114,7 @@ export function mount(root, os) {
     ), el('p.note', {}, 'Each grain lands at random, yet together they draw the stripes of a wave. That is quantum physics in one picture.')),
     el(
       'div.pages', {},
-      el('section', {}, el('h3', {}, 'Take the tour'), el('p.soft', {}, 'Nine demos. Each opens in its own window with something already running.'), el('ul.tour', {}, demos.map(stop))),
+      el('section', {}, el('h3', {}, 'Take the tour'), el('p.soft', {}, 'Fifteen demos. Each opens in its own window with something already running.'), el('ul.tour', {}, demos.map(stop))),
       el(
         'section.why', {}, el('h3', {}, 'Why quantum computers matter'),
         el('div.cols', {}, [

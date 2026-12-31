@@ -1,0 +1,10 @@
+.app-vortex .vx-stage { background: radial-gradient(90% 85% at 50% 48%, #17363c 0%, #0d2026 50%, #070f13 100%); }
+.app-vortex .app-over p { margin-top: 6px; color: #c9d6d9; }
+.app-vortex .vx-now { position: absolute; left: 20px; right: 20px; bottom: 16px; font-size: 16px; font-weight: 500; color: #eef4f5; pointer-events: none; }
+.app-vortex .vx-go { min-height: 48px; font-size: 16px; }
+.app-vortex .app-side section { display: grid; gap: 12px; }
+.app-vortex .soft { font-size: 14px; color: var(--soft); }
+.app-vortex .vx-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.app-vortex .vx-pick { padding: 0 8px; font-size: 14px; }
+.app-vortex .vx-pick[aria-pressed=true] { background: #245560; }
+.app-vortex .truth a { color: var(--accent); }

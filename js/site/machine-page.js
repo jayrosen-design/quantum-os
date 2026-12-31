@@ -89,7 +89,7 @@ function mountTour(section, meta, data, model) {
     object.visible = gone < 0.985;
   };
 
-  const view = mountView(section.querySelector('canvas'), { tone: meta.tone, fov: 28, fit: 1.25, drag: true, shadows: true });
+  const view = mountView(section.querySelector('canvas'), { tone: meta.tone, fov: 28, fit: 1.25, drag: true, shadows: 2048, look: { dust: meta.tone === 'dark' ? 0.7 : 0 } });
   view.root.add(machine.object);
   let active = -1;
   let hero = {};
@@ -129,6 +129,7 @@ function mountTour(section, meta, data, model) {
     // text sits on the left on wide screens and at the bottom on narrow ones, so the subject moves out of its way
     const chapter = pos < 1 ? ramp(pos, 0.2, 0.8) : 1;
     stage.style.setProperty('--chapter', chapter.toFixed(3));
+    if (meta.tone === 'dark') Object.assign(view.look, { shafts: lerp(0.3, 0.12, chapter), dust: 0.7 * (1 - chapter) }); // the air clears for the close-ups
     if (compact.matches) {
       const [from, to] = [frame(i), frame(i + 1)];
       view.fit = lerp(from.fit, to.fit, f);

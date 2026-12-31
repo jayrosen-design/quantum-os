@@ -1,0 +1,8 @@
+.app-echo .qe-stage { background: radial-gradient(90% 80% at 50% 45%, #f7f5f1 0%, #e9e6df 55%, #d6d2c9 100%); }
+.app-echo .app-over h2 { color: #1b1a18; }
+.app-echo .app-over p { margin-top: 6px; color: #4c4943; }
+.app-echo .qe-now { position: absolute; left: 20px; right: 20px; bottom: 16px; font-size: 15px; font-weight: 500; color: #2a2825; pointer-events: none; }
+.app-echo .qe-go { min-height: 48px; font-size: 16px; }
+.app-echo .app-side section { display: grid; gap: 12px; }
+.app-echo .btn-row .btn { padding: 0 12px; font-size: 14px; }
+.app-echo .truth a { color: var(--accent); }

@@ -8,6 +8,7 @@ import { mountView } from '../js/core/stage.js';
 import { createKit } from '../js/core/kit.js';
 import { byId } from '../js/machines/index.js';
 const q = new URLSearchParams(location.search);
+const look = Object.fromEntries(['ao', 'reach', 'glare', 'knee', 'shafts', 'dust', 'blur', 'grade'].filter((k) => q.has(k)).map((k) => [k, Number(q.get(k))])); // try the camera: &shafts=.6&dust=1
 const id = q.get('id') || 'sample';
 const only = q.get('only');
 const base = id === 'sample' ? './sample' : `../js/machines/${id}`;
@@ -23,10 +24,10 @@ for (const [name, shot] of Object.entries(parts0.shots)) {
   const m = model.buildMachine(createKit(meta.tone));
   const e = shot.explode ?? (name === 'hero' ? 0 : 1);
   for (const [k, p] of Object.entries(m.parts)) { const x = p.explode || [0, 0, 0]; p.object.position.add({ x: x[0] * e, y: x[1] * e, z: x[2] * e }); if ((shot.hide || []).includes(k)) p.object.visible = false; }
-  const v = mountView(c, { tone: meta.tone, fov: 28, fit: 1.25, shadows: true, position: shot.pos, target: shot.look, update: ({ t, dt }) => m.update?.({ t, dt, chapter: name }) });
+  const v = mountView(c, { tone: meta.tone, fov: 28, fit: 1.25, shadows: 2048, look, position: shot.pos, target: shot.look, update: ({ t, dt }) => m.update?.({ t, dt, chapter: name }) });
   v.root.add(m.object);
 }
-const seq = (build, tone, tag, n, p0) => { for (let i = 0; i < n; i++) { const c = cell(`${tag}${i}`, tone === 'dark'); if (!c) continue; const o = build(createKit(tone)); const cam = o.shots?.[i] || o.camera; const p = Number(q.get('p') ?? p0); const v = mountView(c, { tone, fov: 30, fit: 1.35, shadows: true, position: cam.pos, target: cam.look, update: ({ t, dt }) => o.update({ t, dt, step: i, p, s: i + p }) }); v.root.add(o.object); } };
+const seq = (build, tone, tag, n, p0) => { for (let i = 0; i < n; i++) { const c = cell(`${tag}${i}`, tone === 'dark'); if (!c) continue; const o = build(createKit(tone)); const cam = o.shots?.[i] || o.camera; const p = Number(q.get('p') ?? p0); const v = mountView(c, { tone, fov: 30, fit: 1.35, shadows: true, look, position: cam.pos, target: cam.look, update: ({ t, dt }) => o.update({ t, dt, step: i, p, s: i + p }) }); v.root.add(o.object); } };
 const data = (await import(`${base}/data.js`)).default;
 seq(model.buildProcess, meta.tone, 'made', data.made.steps.length, 1);
 seq(model.buildCore, 'dark', 'how', data.how.steps.length, 0.5);

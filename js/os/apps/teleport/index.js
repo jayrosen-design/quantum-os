@@ -114,6 +114,7 @@ function planet(r, kind, { sun = [-0.55, 0.5, 0.65], detail = 1, longitude = 0, 
       float e=pow(1.-max(dot(n,v),0.),3.);col+=${rim}*e*smoothstep(-.25,.4,dot(n,sun))*${kind ? '.35' : '.9'};
       gl_FragColor=vec4(col,1.);\n#include <colorspace_fragment>\n}`,
   }));
+  if (!kind) body.material.addEventListener('dispose', () => uniforms.land.value.dispose());
   const sky = new THREE.Mesh(new THREE.SphereGeometry(r * air, seg, seg / 2), new THREE.ShaderMaterial({
     uniforms,
     vertexShader,

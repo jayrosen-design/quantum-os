@@ -2,12 +2,19 @@
 // scrolls, clips and stacks like any element; the stage renders each visible view and copies the picture in.
 import * as THREE from 'three';
 import { clamp } from './util.js';
+import { addDust } from './air.js';
+import { mirror } from './floor.js';
+import { createLens } from './lens.js';
+import { skies, skyPicture, skyScene } from './sky.js';
+import { detail, makeSurfaces } from './surface.js';
 
 const GL = document.createElement('canvas');
 const views = new Set();
 const locked = new URLSearchParams(window.location.search).has('hq'); // dev screenshots: keep full resolution
 let renderer = null;
 let envs = null;
+let lens = null;
+let level = window.matchMedia('(pointer: coarse)').matches ? 1 : 2; // how much the camera does: see lens.js
 let frame = 0;
 let last = 0;
 let quality = 1;
@@ -28,46 +35,50 @@ export const motion = {
 document.documentElement.classList.toggle('motion-paused', motion.paused);
 reducedQuery.addEventListener('change', (e) => motion.set(e.matches));
 
-function studio(tone) {
-  const s = new THREE.Scene();
-  const light = tone === 'light';
-  const room = new THREE.Mesh(
-    new THREE.SphereGeometry(20, 32, 16),
-    new THREE.MeshBasicMaterial({ color: light ? 0xb9bcc2 : 0x0c0d10, side: THREE.BackSide }),
-  );
-  s.add(room);
-  const panel = (x, y, z, w, h, k, tint = 0xffffff) => {
-    const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(k), side: THREE.DoubleSide }),
-    );
-    m.position.set(x, y, z);
-    m.lookAt(0, 0, 0);
-    s.add(m);
-  };
-  if (light) {
-    panel(0, 14, 2, 16, 12, 5);
-    panel(-14, 3, 5, 5, 16, 5);
-    panel(14, 2, 4, 3, 16, 3.4);
-    panel(5, 1, 15, 3, 12, 0.02); // black flags give polished metal its dark edges
-    panel(-6, 0, 15, 2, 12, 0.02);
-    panel(0, -13, 0, 18, 18, 0.7, 0xf4efe6);
-    panel(0, 2, -15, 5, 18, 0.05);
-  } else {
-    panel(0, 15, 0, 9, 7, 7);
-    panel(-13, 4, 5, 2, 15, 9);
-    panel(13, 1, 3, 1.4, 16, 6, 0xdfeaff);
-    panel(4, 2, -14, 8, 3, 3);
-    panel(0, -14, 5, 9, 4, 0.5);
-  }
-  return s;
+// Scenes are lit for a picture with no upper limit: the toe of the tone curve is set here, the highlights in lens.js.
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+  /vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/,
+  `vec3 CustomToneMapping(vec3 color){color*=toneMappingExposure;float x=min(color.r,min(color.g,color.b));return color-(x<.08?x-6.25*x*x:.04);}`,
+);
+
+// Soft shadows that are sharp where things touch and blur with distance, as they do under a real softbox. First find
+// how far away the thing casting the shadow is, then average over an area that fits. shadowRadius carries two numbers:
+// the width of the lamp after the point, and the quality level before it.
+const SOFT_SHADOW = `
+  float getShadow(sampler2D shadowMap,vec2 shadowMapSize,float shadowIntensity,float shadowBias,float shadowRadius,vec4 shadowCoord){
+    vec3 c=shadowCoord.xyz/shadowCoord.w;c.z+=shadowBias;
+    vec3 dx=dFdx(c),dy=dFdy(c);float area=dx.x*dy.y-dx.y*dy.x;
+    vec2 lean=abs(area)<1e-12?vec2(0.):clamp(vec2(dy.y*dx.z-dx.y*dy.z,dx.x*dy.z-dy.x*dx.z)/area,-1.5,1.5);
+    if(c.x<=0.||c.x>=1.||c.y<=0.||c.y>=1.||c.z>1.)return 1.;
+    float turn=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831853,texel=1./shadowMapSize.x;
+    float level=floor(shadowRadius),lamp=fract(shadowRadius),r=texel*2.,lit=0.,sure=1.;int count=5;
+    if(level>.5){
+      float wide=clamp(lamp*.12,texel*2.,.05),sum=0.,hits=0.;int looks=level>1.5?12:7;
+      for(int i=0;i<looks;i++){
+        float a=float(i)*2.3999632+turn;vec2 o=vec2(cos(a),sin(a))*sqrt((float(i)+.5)/float(looks))*wide;
+        float d=textureLod(shadowMap,c.xy+o,0.).r;if(d<c.z+dot(lean,o)-.0006){sum+=d;hits+=1.;}
+      }
+      if(hits<.5)return 1.;
+      r=clamp((c.z-sum/hits)*lamp,texel*1.3,.036);count=level>1.5?26:12;sure=smoothstep(0.,.3,hits/float(looks)); // few hits: the very edge
+    }
+    for(int i=0;i<count;i++){
+      float a=float(i)*2.3999632+turn;vec2 o=vec2(cos(a),sin(a))*sqrt((float(i)+.5)/float(count))*r;
+      lit+=step(c.z+dot(lean,o),textureLod(shadowMap,c.xy+o,0.).r);
+    }
+    return mix(1.,lit/float(count),shadowIntensity*sure);
+  }`;
+{
+  const chunk = THREE.ShaderChunk.shadowmap_pars_fragment;
+  const from = chunk.lastIndexOf('float getShadow( sampler2D shadowMap');
+  const to = chunk.indexOf('#endif\n\t#if NUM_SUN_LIGHT_SHADOWS', from);
+  THREE.ShaderChunk.shadowmap_pars_fragment = `${chunk.slice(0, from)}${SOFT_SHADOW}\n\t${chunk.slice(to)}`;
 }
 
 function init() {
   if (renderer !== null) return renderer;
   try {
     renderer = new THREE.WebGLRenderer({
-      canvas: GL, antialias: true, alpha: true, powerPreference: 'high-performance',
+      canvas: GL, antialias: false, alpha: true, powerPreference: 'high-performance',
     });
   } catch {
     renderer = false;
@@ -75,12 +86,13 @@ function init() {
     return renderer;
   }
   renderer.setPixelRatio(1);
-  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMapping = THREE.CustomToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = THREE.BasicShadowMap; // softened by our own getShadow above
   renderer.setScissorTest(true);
   GL.addEventListener('webglcontextlost', (e) => e.preventDefault());
   GL.addEventListener('webglcontextrestored', () => { envs = null; makeEnvs(); invalidateAll(); });
+  lens = createLens(renderer);
   makeEnvs();
   return renderer;
 }
@@ -88,9 +100,11 @@ function init() {
 function makeEnvs() {
   const pm = new THREE.PMREMGenerator(renderer);
   envs = {
-    light: pm.fromScene(studio('light'), 0.015).texture,
-    dark: pm.fromScene(studio('dark'), 0.01).texture,
+    light: pm.fromScene(skyScene('light'), 0.008, 0.1, 100, { size: 512 }).texture,
+    dark: pm.fromScene(skyScene('dark'), 0.006, 0.1, 100, { size: 512 }).texture,
   };
+  ['light', 'dark'].forEach((tone) => { skies[tone].value = skyPicture(renderer, tone); });
+  makeSurfaces(renderer);
   pm.dispose();
   views.forEach((v) => { v.scene.environment = envs[v.tone]; });
 }
@@ -112,7 +126,7 @@ function resize(v) {
   return true;
 }
 
-function draw(v) {
+function draw(v, real) {
   const { camera, canvas } = v;
   const { w, h } = v.size;
   const aspect = w / h;
@@ -125,10 +139,11 @@ function draw(v) {
   camera.setViewOffset(w, h, -v.shift[0] * w, v.shift[1] * h, w, h); // also updates the projection
   camera.updateMatrixWorld();
   renderer.toneMappingExposure = v.exposure;
-  renderer.setViewport(0, 0, canvas.width, canvas.height);
-  renderer.setScissor(0, 0, canvas.width, canvas.height);
+  mirror.on = level > 1;
+  detail.value = Math.min(level, 1);
+  v.key.shadow.radius = level + LAMP;
   renderer.setClearColor(0x000000, 0);
-  renderer.render(v.scene, camera);
+  lens.develop(v, lens.shoot(v, canvas.width, canvas.height), canvas.width, canvas.height, level, real);
   v.ctx2d.clearRect(0, 0, canvas.width, canvas.height);
   v.ctx2d.drawImage(
     GL, 0, GL.height - canvas.height, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height,
@@ -154,12 +169,12 @@ function tick(now) {
     v.key.shadow.needsUpdate = !running || v.count % 3 === 0; // drawing the shadows costs as much as drawing the model
     v.count += 1;
     if (v.update) v.update({ t: v.t, dt: step, view: v });
-    draw(v);
+    draw(v, running ? raw : Infinity); // a still picture must not keep the motion blur of the jump that led to it
     drew += 1;
   });
-  if (!locked && drew && raw < 0.5) { // drop resolution on slow devices instead of dropping frames
-    slow = clamp(slow + (raw > 0.03 ? 1 : -0.5), 0, 40);
-    if (slow >= 40 && quality > 0.55) { quality -= 0.15; slow = 0; }
+  if (!locked && drew) { // on slow devices drop effects, then resolution, instead of frames
+    slow = clamp(slow + (raw > 0.06 ? 3 : raw > 0.03 ? 1 : -0.5), 0, 40);
+    if (slow >= 40 && (level > 0 || quality > 0.55)) { if (level > 0) level -= 1; else quality -= 0.15; slow = 0; }
   }
   if ([...views].some((v) => v.visible && v.active)) schedule();
 }
@@ -215,20 +230,28 @@ function addDrag(v) {
   Object.entries(on).forEach(([k, f]) => c.addEventListener(k, f));
 }
 
+const LAMP = 0.4; // width of the key light: blur per unit of depth, both as fractions of the shadow camera
+const LOOKS = {
+  dark: { ao: 0.9, reach: 1, glare: 0.38, knee: 1.05, shafts: 0, dust: 0, blur: 1, grade: 1 },
+  light: { ao: 0.8, reach: 1, glare: 0.22, knee: 1.3, shafts: 0, dust: 0, blur: 1, grade: 1 },
+};
+
 /**
  * Start a 3D view on a canvas element.
  *
  * Options: tone 'light'|'dark' (picks studio lighting), fov, position, target, fit (the aspect ratio the shot was
  * framed for; narrower canvases step back), shift [x, y] (move the subject by a fraction of the canvas),
  * drag (visitors can turn view.root), essential (keep running when ambient motion is paused: only for something the
- * visitor started), shadows, exposure, dprCap, update({ t, dt, view }).
+ * visitor started), shadows (true, or the size of the shadow map), exposure, dprCap, look, update({ t, dt, view }).
+ * look sets the camera: ao, reach (how far ambient occlusion looks), glare, knee (how bright light must be to glare),
+ * shafts (light in the air) and dust (both need shadows), blur (motion blur), grade. Each is a strength; 0 turns it off.
  *
  * Returns the view: { scene, root, camera, target, size, spin, invalidate(), project(vector3), destroy() }.
  * Put your model in view.root.
  */
 export function mountView(canvas, {
   tone = 'dark', fov = 30, position = [0, 0.6, 10], target = [0, 0, 0], fit = 1, shift = [0, 0], drag = false,
-  essential = false, shadows = false, exposure = 1, dprCap = 2, update = null,
+  essential = false, shadows = false, exposure = 1, dprCap = 2, look = {}, update = null,
 } = {}) {
   init();
   const scene = new THREE.Scene();
@@ -241,8 +264,7 @@ export function mountView(canvas, {
   if (shadows) {
     key.castShadow = true;
     key.shadow.autoUpdate = false; // tick() asks for them
-    key.shadow.mapSize.set(1024, 1024);
-    key.shadow.radius = 6;
+    key.shadow.mapSize.setScalar(shadows === true ? 1024 : shadows);
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.02;
     Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 24 });
@@ -253,6 +275,8 @@ export function mountView(canvas, {
 
   const v = {
     canvas, scene, root, camera, key, tone, update, fit, shift, exposure, dprCap, essential,
+    look: { ...LOOKS[tone], ...look },
+    memory: { last: new THREE.Matrix4(), fresh: false, w: 0, h: 0 }, // for motion blur
     target: new THREE.Vector3(...target),
     ctx2d: canvas.getContext('2d'),
     size: { w: 0, h: 0 },
@@ -289,6 +313,7 @@ export function mountView(canvas, {
     const inner = v.update;
     v.update = (s) => { root.rotation.set(v.spin.x, v.spin.y, 0); if (inner) inner(s); };
   }
+  if (shadows && v.look.dust) addDust(v);
   views.add(v);
   if (renderer) seen.observe(canvas);
   return v;

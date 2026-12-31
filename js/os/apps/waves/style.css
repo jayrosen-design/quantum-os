@@ -1,0 +1,16 @@
+.app-waves .wv-stage { background: radial-gradient(110% 90% at 46% 40%, #262b36 0%, #151820 52%, #0c0e12 100%); }
+.app-waves .app-over p { margin-top: 6px; color: #cdd1d9; }
+.app-waves .wv-found { position: absolute; left: 20px; bottom: 16px; max-width: min(400px, calc(100% - 40px)); color: #ffe9c9; text-shadow: 0 1px 6px #000; pointer-events: none; }
+.app-waves .wv-look { min-height: 48px; font-size: 16px; }
+.app-waves .btn-row .btn { flex: 1 1 auto; padding: 0 10px; font-size: 14px; }
+.app-waves .btn[aria-pressed=true] { background: #ffe2b8; color: #2a1d08; }
+.app-waves .app-side section { display: grid; gap: 12px; }
+.app-waves .app-side section[hidden] { display: none; }
+.app-waves .soft { font-size: 14px; color: var(--soft); }
+.app-waves .wv-scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.app-waves .wv-scenes button { display: grid; justify-items: center; gap: 6px; padding: 8px 4px 9px; border: 0; border-radius: 12px; background: var(--raise); font-size: 13px; line-height: 1.2; }
+.app-waves .wv-scenes button:hover { background: #393d45; }
+.app-waves .wv-scenes button[aria-pressed=true] { background: #3a4a72; }
+.app-waves .wv-scenes svg { width: 62px; height: 62px; border-radius: 8px; background: #101217; fill: #d9a066; overflow: hidden; }
+.app-waves .wv-scenes rect { fill: #e8e6e0; }
+.app-waves .truth a { color: var(--accent); }

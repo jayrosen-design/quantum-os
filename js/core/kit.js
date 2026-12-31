@@ -2,6 +2,7 @@
 // createKit('light' | 'dark') returns everything below. Units are arbitrary; a whole machine is about 4 units tall.
 import * as THREE from 'three';
 import { RoundedBoxGeometry, mergeGeometries } from 'three';
+import { studioFloor } from './floor.js';
 import * as util from './util.js';
 
 const V = (p) => (p.isVector3 ? p.clone() : new THREE.Vector3(...p));
@@ -208,15 +209,8 @@ export function createKit(tone = 'dark') {
     return o.set(a, b).intensity(k);
   };
 
-  /** Soft round shadow on the floor, for objects that stand on something. */
-  const floorShadow = (r = 2, opacity = tone === 'light' ? 0.28 : 0.6) => {
-    const o = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({
-      map: gradientSprite(), color: 0x000000, opacity, transparent: true, depthWrite: false,
-    }));
-    o.material.map.userData = { shared: true };
-    o.rotation.x = -Math.PI / 2;
-    return o;
-  };
+  /** Polished floor for objects that stand on something: a soft pool of shade, real shadows and a faint reflection. */
+  const floorShadow = (r = 2, opacity = tone === 'light' ? 0.28 : 0.6, shine = tone === 'light' ? 0.2 : 0.34) => studioFloor(r, opacity, shine);
 
   /**
    * The golden chandelier: the inside of a dilution refrigerator. Hangs from y = +2.2 down to the mixing chamber.
