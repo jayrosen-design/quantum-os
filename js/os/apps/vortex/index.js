@@ -146,6 +146,8 @@ export function mount(root, os) {
   body.add(volume(uniforms, MARCH), edges);
   view.root.add(body);
   const upload = () => { toHalf(texture.image.data, fluid.re, fluid.im); texture.needsUpdate = true; };
+  fluid.clear();
+  upload(); // still fluid, until the first threads are tied
 
   // ---------------- the fluid
   /** Run a long job in short slices so the page keeps moving. Returns false if another job took over. */
@@ -167,7 +169,7 @@ export function mount(root, os) {
     state.of = s;
     title.textContent = s.label;
     line.textContent = s.line;
-    now.textContent = '';
+    now.textContent = 'Preparing the fluid';
     picks.forEach((b, i) => b.setAttribute('aria-pressed', String(SCENES[i] === s)));
     fluid.clear();
     for (const pattern of s.make(rand)) {
